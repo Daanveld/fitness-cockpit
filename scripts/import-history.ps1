@@ -79,39 +79,42 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('-- Eenmalige import Hevy + Renpho (gegenereerd door scripts/import-history.ps1)')
 [void]$sb.AppendLine("-- Gegenereerd: $((Get-Date).ToString('yyyy-MM-dd HH:mm'))  |  workouts: $($workouts.Count)  |  sets: $($hevyRows.Count)  |  wegingen: $(@($weights).Count)")
 [void]$sb.AppendLine('begin;')
-[void]$sb.AppendLine('create temp table _uid on commit drop as select id from auth.users order by created_at limit 1;')
 
-[void]$sb.AppendLine('create temp table _w (title text, started timestamp, ended timestamp, notes text, exercises jsonb) on commit drop;')
-[void]$sb.AppendLine('insert into _w values')
+# Workouts: één statement met de data als VALUES-lijst (geen tijdelijke tabellen,
+# die ruimt de Supabase SQL Editor op).
+[void]$sb.AppendLine('with u as (select id from auth.users order by created_at limit 1),')
+[void]$sb.AppendLine('w(title, started, ended, notes, exercises) as (values')
 $i = 0
 foreach ($w in $workouts.Values) {
   $exJson = @($w.exercises.Values) | ConvertTo-Json -Depth 6 -Compress
   if (@($w.exercises.Values).Count -eq 1) { $exJson = "[$exJson]" }
-  $sep = if (++$i -lt $workouts.Count) { ',' } else { ';' }
-  $ended = if ($w.ended) { "'$($w.ended)'" } else { 'null' }
-  [void]$sb.AppendLine("($(Format-SqlText $w.title), '$($w.started)', $ended, $(Format-SqlText $w.description), `$j`$$exJson`$j`$)$sep")
+  $sep = if (++$i -lt $workouts.Count) { ',' } else { '' }
+  $ended = if ($w.ended) { "'$($w.ended)'::timestamp" } else { 'null::timestamp' }
+  [void]$sb.AppendLine("($(Format-SqlText $w.title)::text, '$($w.started)'::timestamp, $ended, $(Format-SqlText $w.description)::text, `$j`$$exJson`$j`$::jsonb)$sep")
 }
 [void]$sb.AppendLine(@'
+)
 insert into public.workouts (user_id, title, started_at, ended_at, notes, exercises, source)
 select u.id, w.title, w.started at time zone 'Europe/Amsterdam', w.ended at time zone 'Europe/Amsterdam', w.notes, w.exercises, 'hevy-import'
-from _w w cross join _uid u
+from w cross join u
 where not exists (
   select 1 from public.workouts x
   where x.user_id = u.id and x.source = 'hevy-import'
     and x.started_at = w.started at time zone 'Europe/Amsterdam' and x.title = w.title);
 '@)
 
-[void]$sb.AppendLine('create temp table _g (measured timestamp, kg numeric) on commit drop;')
-[void]$sb.AppendLine('insert into _g values')
+[void]$sb.AppendLine('with u as (select id from auth.users order by created_at limit 1),')
+[void]$sb.AppendLine('g(measured, kg) as (values')
 $i = 0; $wc = @($weights).Count
 foreach ($g in $weights) {
-  $sep = if (++$i -lt $wc) { ',' } else { ';' }
-  [void]$sb.AppendLine("('$($g.measured)', $($g.kg.ToString($inv)))$sep")
+  $sep = if (++$i -lt $wc) { ',' } else { '' }
+  [void]$sb.AppendLine("('$($g.measured)'::timestamp, $($g.kg.ToString($inv))::numeric)$sep")
 }
 [void]$sb.AppendLine(@'
+)
 insert into public.weights (user_id, measured_at, weight_kg, source)
 select u.id, g.measured at time zone 'Europe/Amsterdam', g.kg, 'renpho-import'
-from _g g cross join _uid u
+from g cross join u
 where not exists (
   select 1 from public.weights x
   where x.user_id = u.id and x.source = 'renpho-import'
