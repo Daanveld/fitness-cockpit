@@ -56,6 +56,16 @@
     return { html, missing };
   }
 
+  /* Vingerafdruk van het persoonlijke pakket (moet gelijk zijn aan <!--FC:PACK:...--> in de template) */
+  async function packHash(pack) {
+    const t = (pack && pack.tokens) || {};
+    const keys = Object.keys(t).sort((a, b) => parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10));
+    const s = keys.map(k => k + '\u0000' + t[k] + '\u0001').join('');
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  const templateHash = tpl => { const m = /<!--FC:PACK:([0-9a-f]{64})-->/.exec(tpl); return m ? m[1] : null; };
+
   /* Vaste UUID uit een tekst (zelfde invoer = zelfde id op elk apparaat) */
   async function stableUuid(text) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fitness-cockpit:' + text));
@@ -101,6 +111,6 @@
   const rowToMeal = r => { const d = local(r.eaten_at);
     return { d: `${d.y}-${p2(d.m)}-${p2(d.d)}`, n: r.name, k: r.kcal || 0, p: +r.protein_g || 0, t: +new Date(r.eaten_at) }; };
 
-  g.FC = { TZ, hevyDate, rowsToHevyCSV, rowsToRenphoCSV, assemble, stableUuid,
+  g.FC = { TZ, hevyDate, rowsToHevyCSV, rowsToRenphoCSV, assemble, stableUuid, packHash, templateHash,
            workoutToRow, weightToRow, mealToRow, rowToWorkout, rowToWeight, rowToMeal };
 })(typeof window !== 'undefined' ? window : globalThis);

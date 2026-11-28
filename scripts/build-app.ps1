@@ -89,6 +89,13 @@ if ($back -ne $src) { throw 'CONTROLE MISLUKT: verschil met originele app buiten
 $left = $termRx.Matches($tpl)
 if ($left.Count) { throw "CONTROLE MISLUKT: nog $($left.Count) persoonlijke termen in template." }
 
+# ---- vingerafdruk: de loader controleert of het pakket in Supabase bij deze template hoort ----
+$canon = New-Object System.Text.StringBuilder
+foreach ($k in ($pack.Keys | Sort-Object { [int]($_ -replace '\D', '') })) { [void]$canon.Append($k).Append([char]0).Append($pack[$k]).Append([char]1) }
+$sha = [Security.Cryptography.SHA256]::Create()
+$hash = -join ($sha.ComputeHash($utf8.GetBytes($canon.ToString())) | ForEach-Object { $_.ToString('x2') })
+$tpl = $tpl.Replace('<!--FC:BOOT-->', "<!--FC:PACK:$hash--><!--FC:BOOT-->")
+
 # ---- schrijven ----
 New-Item -ItemType Directory -Force (Split-Path $outTpl) | Out-Null
 [IO.File]::WriteAllText($outTpl, $tpl, $utf8)
@@ -102,7 +109,7 @@ $sql = "-- Persoonlijk pakket voor de app (PRIVE). Plakken in Supabase SQL Edito
        "select key, (select count(*) from jsonb_object_keys(value->'tokens')) as aantal_teksten, created_at from public.kv_current where key = 'personal_pack';`n"
 [IO.File]::WriteAllText($outSql, $sql, $utf8)
 
-"OK: exact-gelijk-controle geslaagd"
+"OK: exact-gelijk-controle geslaagd (pakket-vingerafdruk $($hash.Substring(0,12)))"
 "  labels:         $($pack.Count)"
 "  template:       $([math]::Round($tpl.Length/1KB)) KB  (bron $([math]::Round($src.Length/1KB)) KB, waarvan data $([math]::Round($defOrig.Length/1KB)) KB)"
 "  persoonlijk:    $([math]::Round(($pack.Values | Measure-Object -Property Length -Sum).Sum/1KB)) KB"

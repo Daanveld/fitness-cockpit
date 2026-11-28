@@ -54,6 +54,11 @@
     let tpl;
     try { tpl = await tplP; } catch (e) { fail('Kon de app niet laden. Check je internet en probeer opnieuw.'); return; }
 
+    const want = FC.templateHash(tpl);
+    if (want && want !== await FC.packHash(pack)) {
+      fail('Je persoonlijke profiel hoort bij een andere app-versie. Plak de nieuwste personal_pack-SQL in Supabase en open de app opnieuw.');
+      return;
+    }
     const js = v => JSON.stringify(v).replace(/</g, '\\u003c');
     const boot =
       `<script>window.__FC_CFG=${js(cfg)};window.__FC_DEF=${js(def)};window.__FC_OFFLINE=${offline};<\/script>` +
