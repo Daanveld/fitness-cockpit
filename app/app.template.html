@@ -175,6 +175,115 @@ nav{background:transparent;border-bottom:1px solid rgba(255,255,255,.07)}
   .sect{font-size:13px;margin:22px 0 10px}
 }
 @media(max-width:380px){.hero .big{font-size:26px!important}.stats span{font-size:22px}}
+/* ===== Ontwerplaag v3: zand, inkt en brons-goud. Rustig, geen hoofdletters ===== */
+:root{--bg:#E3DCCF;--pn:#FFFFFF;--pn2:#F4F0E9;--ln:#D8D0C2;--ln2:#EAE4D9;--tx:#141618;--mu:#6B6458;--a:#B58E34;--a2:#8C6A12;--g:#3F8A5A;--r:#B5483D;--w:#B8902E;--navy:#141618;--rad:18px;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif}
+html,body{background:var(--bg);color:var(--tx)}
+body{font-family:var(--sf);letter-spacing:0}
+h1,h2,h3,.big,.kpi .v,.tr .v,.sect,.brand,.ptitle{font-family:var(--sf);color:var(--tx);text-transform:none!important;letter-spacing:-.01em}
+*{text-transform:none!important}
+.mhead h2{text-transform:capitalize!important}
+.n1 button::first-letter,.n2 button::first-letter{text-transform:uppercase}
+.mu,.why,th,svg text{color:var(--mu)}svg text{fill:var(--mu)}
+a{color:var(--a2)}
+/* knoppen en invoer */
+button,select{background:#fff;color:var(--tx);border:1px solid var(--ln);box-shadow:none}
+button:hover{border-color:#B9AF9E}
+button.pr,header button.pr{background:var(--a);border-color:var(--a);color:#141618;font-weight:700}
+.chip{background:#fff;border:1px solid var(--ln);color:var(--tx)}
+.chip.on,.sd.on{background:var(--tx);border-color:var(--tx);color:#fff}
+.ck.on{background:var(--g);border-color:var(--g);color:#fff}
+input,textarea,select{background:#fff;color:var(--tx);border:1px solid var(--ln)}
+input::placeholder,textarea::placeholder{color:#9C9486}
+input:focus,textarea:focus,select:focus{border-color:var(--tx);box-shadow:0 0 0 3px rgba(20,22,24,.08)}
+:focus-visible{outline-color:var(--tx)}
+/* kaarten: plat en wit, zonder rand of schaduw */
+.card{background:#fff;border:0;box-shadow:none;border-radius:var(--rad)}
+.card h2{font-size:15px;font-weight:600;color:var(--tx)}
+/* kopbalk */
+header{background:rgba(227,220,207,.86);border-bottom:0;color:var(--tx)}
+header .mu,.sync{color:var(--mu)}
+.brand{font-size:15px;font-weight:600;color:var(--tx)}.brand b{color:var(--tx);font-weight:700}
+header h1{color:var(--mu)}
+.ic{background:transparent;border:0;color:var(--tx)}
+body[data-g=coach] .ic[data-t=coach],body[data-g=prof] .ic[data-t=prof]{background:rgba(20,22,24,.07);border:0;color:var(--tx)}
+/* navigatie */
+nav{background:transparent;border-bottom:1px solid var(--ln)}
+nav button,.n1 button{color:var(--mu);font-weight:500;font-size:14px;letter-spacing:0}
+nav button.on,.n1 button.on{color:var(--tx);border-bottom-color:var(--tx);font-weight:600}
+.n2{background:transparent}
+.n2 button{background:transparent;border:0;color:var(--mu);font-weight:500}
+.n2 button.on{background:#fff;color:var(--tx);border:0;font-weight:600}
+/* dashboard: zo kaal mogelijk */
+.dash .card,.dash .hero{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0}
+.hero{background:transparent!important;color:var(--tx);border:0!important;padding:4px 0 0!important}
+.hero::after,.dc::before{display:none!important}
+.hero .big{color:var(--tx);font-size:34px!important;font-weight:700;letter-spacing:-.02em}
+.mu2{color:var(--mu)!important;font-weight:400;font-size:14px;letter-spacing:0}
+.ctx{color:var(--tx);opacity:.75;font-size:16px;margin:4px 0 0}
+.hero .dots i{border-color:var(--tx)}.hero .dots i.on,.dots i.on{background:var(--tx)}.dots i{border-color:var(--tx)}
+.go{display:block;width:100%;max-width:420px;margin-top:18px;min-height:54px;font-size:17px;border-radius:14px}
+.dash .hero.top{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+.dash .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;width:100%}
+.dash .stats div{background:none!important;border:0!important;padding:0!important;color:var(--mu);font-size:12.5px;border-radius:0}
+.dash .stats span{color:var(--tx);font-size:22px;font-weight:600}
+.dash .quick.top{padding:16px 0 0!important;border-top:1px solid var(--ln)!important}
+.dash .quick label,.q1 label{color:var(--mu);font-size:13px;letter-spacing:0;font-weight:500}
+.dash .quick .q1.grow .chip{width:auto;min-height:0;font-size:14px;box-shadow:none;border-radius:20px}
+.dc{padding:16px 0 4px!important;border-top:1px solid var(--ln)!important}
+.dc h2{color:var(--mu);font-size:13px;font-weight:500;letter-spacing:0;margin-bottom:4px}
+.di{border-bottom:1px solid var(--ln)}.di:last-child{border-bottom:0}
+.di b{color:var(--tx)}.di span{color:var(--mu)}
+.di.r b,.di.w b{color:var(--tx)}
+.di.link:hover,.link:hover{background:rgba(255,255,255,.5);box-shadow:none}
+.di.link:active{background:rgba(255,255,255,.6)}
+/* tips en inzichten: rustig */
+.tip{background:transparent;border:0;border-top:1px solid var(--ln);border-radius:0;padding:12px 0}
+.tip b{color:var(--mu);font-size:13px;font-weight:500;letter-spacing:0}
+.tip span{color:var(--tx)}
+.ins{border-left-width:2px}.ins span{color:var(--mu)}.ins.tip{border-color:var(--ln)}.ins.warn{border-color:var(--w)}
+.ad{background:var(--pn2);color:var(--tx)}
+.sect{color:var(--tx);border-left:0;padding-left:0;font-size:17px;font-weight:600}
+.subh{color:var(--mu);letter-spacing:0;font-size:13px}
+.tag{background:var(--pn2);color:var(--mu)}
+.up{color:var(--g)}.dn{color:var(--r)}.wa{color:var(--w)}
+/* balken, tabellen, grafiek */
+.trk,.pb{background:#EEE9E0}.zone{background:rgba(63,138,90,.14)}.pb div{background:rgba(181,142,52,.35)}
+td,th{border-bottom:1px solid var(--ln2)}
+.sr.dn{background:rgba(63,138,90,.10)}
+.t-good{background:rgba(63,138,90,.08);border-color:rgba(63,138,90,.3)}.t-bad{background:rgba(181,72,61,.07);border-color:rgba(181,72,61,.28)}
+.drop{background:#fff;border-color:var(--ln)}
+/* kalender */
+.cell{background:#fff;border:1px solid var(--ln2);color:var(--tx)}
+.cell i{color:var(--mu)}.cell em{color:var(--mu);border-top:1px dashed var(--ln)}
+.cell.pl{background:rgba(181,142,52,.12);border-color:rgba(181,142,52,.55)}
+.cell.dn2{background:rgba(63,138,90,.14);border-color:rgba(63,138,90,.4)}.cell.dn2 *{color:var(--tx)}
+.cell.blk{background:repeating-linear-gradient(135deg,#F1ECE3,#F1ECE3 8px,#E8E2D7 8px,#E8E2D7 16px)}
+.cell.today{outline:2px solid var(--tx)}
+/* coach-chat en melding */
+.m.c{background:#fff;color:var(--tx)}.m.u{background:var(--tx);color:#fff}
+.toast{background:var(--tx);color:#fff;box-shadow:0 12px 30px -12px rgba(0,0,0,.35)}
+/* telefoon */
+@media(max-width:860px){
+  header{background:rgba(227,220,207,.9)}
+  body[data-tab=dash] .brand{visibility:hidden}
+  .ptitle{font-family:var(--sf);color:var(--tx);font-weight:700;font-size:20px}
+  body:not([data-tab=dash]) .brand,body:not([data-tab=dash]) .brand b{color:var(--mu);font-size:12px;font-weight:500;letter-spacing:0}
+  .n1{background:rgba(255,255,255,.94);border-top:1px solid var(--ln2)}
+  .n1 button{color:#8E877B;font-weight:500;font-size:10.5px;border:0!important}
+  .n1 button.on{color:var(--tx);font-weight:600}
+  .n2{background:rgba(227,220,207,.92);border-bottom:1px solid var(--ln)}
+  .dash{gap:0}
+  .dash .hero.top{padding:4px 2px 18px!important;gap:18px}
+  .hero .big{font-size:34px!important;margin:2px 0 6px!important}
+  .dash .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dash .stats span{font-size:20px}
+  .dash .quick.top{padding:16px 2px 16px!important;grid-template-columns:1fr 1fr}
+  .q1:last-child button{width:auto;min-height:0;font-size:14px;box-shadow:none}
+  .dc{padding:16px 2px 4px!important}
+  .go{max-width:none;box-shadow:none}
+  .card{border-radius:18px}
+}
+@media(max-width:380px){.dash .stats span{font-size:18px}.hero .big{font-size:30px!important}}
 </style></head><body>
 <header><div class="hd-l"><div class="brand">Fitness <b>Cockpit</b></div><div id="pt" class="ptitle"></div><h1 id="hi">@@FC1@@</h1><div class="mu sm" id="st" hidden>Gegevens laden…</div></div>
 <div class="hd-r"><span id="sy" class="sync"></span><button class="ic" data-t="coach" aria-label="Coach"></button><button class="ic" data-t="prof" aria-label="Profiel"></button><button id="pick" hidden></button><button id="ref" hidden></button><button id="files" hidden></button><input type="file" id="fi" accept=".csv,.json,.ics" multiple hidden></div></header>
@@ -205,13 +314,13 @@ function slope(pts){const n=pts.length;if(n<4)return null;const x=pts.map(p=>p.d
 function lineChart(S,o={}){const W=700,H=o.h||220,p={l:42,r:12,t:10,b:24};const all=S.flatMap(s=>s.pts);if(!all.length)return'<p class="mu">Nog geen data.</p>';
 let x0=Math.min(...all.map(q=>+q.x)),x1=Math.max(...all.map(q=>+q.x));if(x0==x1)x1=x0+DAY;let y0=Math.min(...all.map(q=>q.y)),y1=Math.max(...all.map(q=>q.y));const pd=(y1-y0)*.15||1;y0-=pd;y1+=pd;
 const X=v=>p.l+(v-x0)/(x1-x0)*(W-p.l-p.r),Y=v=>H-p.b-(v-y0)/(y1-y0)*(H-p.t-p.b);let g='';
-for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y}" y2="${y}" stroke="#4a5059"/><text x="${p.l-6}" y="${y+4}" text-anchor="end">${fmt(v,o.dec??1)}</text>`}
+for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y}" y2="${y}" stroke="#E2DACD"/><text x="${p.l-6}" y="${y+4}" text-anchor="end">${fmt(v,o.dec??1)}</text>`}
 for(let i=0;i<=4;i++){const v=x0+(x1-x0)*i/4;g+=`<text x="${X(v)}" y="${H-6}" text-anchor="${i==0?'start':i==4?'end':'middle'}">${fd(new Date(v))}</text>`}
 for(const s of S){const pts=s.pts.map(q=>[X(+q.x),Y(q.y)]);if(s.line!==false)g+=`<path d="M${pts.map(q=>q.join(',')).join('L')}" fill="none" stroke="${s.c}" stroke-width="${s.sw||2}"/>`;
 if(s.dots)g+=s.pts.map((q,i)=>`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${s.r||3}" fill="${s.c}" opacity="${s.op||1}"><title>${fd(q.x)}: ${fmt(q.y,o.dec??1)}${o.u||''}</title></circle>`).join('')}
-for(const m of o.marks||[]){const q=+m.d;if(q>x0&&q<x1)g+=`<line x1="${X(q)}" x2="${X(q)}" y1="${p.t}" y2="${H-p.b}" stroke="#5c9eff" stroke-dasharray="4 3"/><text x="${X(q)+4}" y="${p.t+10}">${m.l}</text>`}return`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`}
+for(const m of o.marks||[]){const q=+m.d;if(q>x0&&q<x1)g+=`<line x1="${X(q)}" x2="${X(q)}" y1="${p.t}" y2="${H-p.b}" stroke="#B58E34" stroke-dasharray="4 3"/><text x="${X(q)+4}" y="${p.t+10}">${m.l}</text>`}return`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`}
 function barChart(items,c){const W=700,H=180,p={l:34,b:22,t:8},mx=Math.max(...items.map(i=>i.v),1),bw=(W-p.l)/items.length;let g='';
-for(let i=0;i<=3;i++){const v=mx*i/3,y=H-p.b-v/mx*(H-p.b-p.t);g+=`<line x1="${p.l}" x2="${W}" y1="${y}" y2="${y}" stroke="#4a5059"/><text x="${p.l-6}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`}
+for(let i=0;i<=3;i++){const v=mx*i/3,y=H-p.b-v/mx*(H-p.b-p.t);g+=`<line x1="${p.l}" x2="${W}" y1="${y}" y2="${y}" stroke="#E2DACD"/><text x="${p.l-6}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`}
 items.forEach((it,i)=>{const h=it.v/mx*(H-p.b-p.t);g+=`<rect x="${p.l+i*bw+2}" y="${H-p.b-h}" width="${bw-4}" height="${h}" fill="${c}" rx="2"><title>${it.l}: ${it.v}</title></rect>`;if(i%Math.ceil(items.length/8)==0)g+=`<text x="${p.l+i*bw}" y="${H-6}">${it.l}</text>`});return`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
 let S={W:[],B:[],ex:null,tab:'over',src:''};const TABS=[['over','Overzicht'],['plan','Planning'],['coach','Coach'],['spier','Spiergroepen'],['kracht','Kracht'],['lichaam','Lichaam'],['log','Logboek'],['prof','Profiel']];
 function metrics(){const W=S.W,now=new Date(),cw=wk(now),weeks={};for(const w of W){const k=wk(w.date);const o=weeks[k]=weeks[k]||{n:0,sets:0,g:{}};o.n++;o.sets+=w.sets.length;for(const s of w.sets){const g=grp(s.ex);o.g[g]=(o.g[g]||0)+1}}
@@ -247,20 +356,20 @@ return hero()+shakeHTML()+askHTML()+truthsHTML()+`<div class="grid">${kpi('Licha
 ${kpi('Trainingen deze maand',mo,'',`${fmt(M.perWeek)} per week (gem. 4 wkn)`)}
 ${kpi('Sets deze week',M.thisWeek.sets,'',`${M.thisWeek.n} trainingen`)}
 ${kpi('Laatste training',lw?lw.title:'–','',lw?fd(lw.date):'')}</div>
-<div class="grid g2" style="margin-top:16px"><div class="card"><h2>Harde sets per week</h2>${barChart(ws,'#5c9eff')}</div>
-<div class="card"><h2>Gewicht</h2>${B?lineChart([{pts:S.B.map(b=>({x:b.date,y:b.w})),c:'#e8edf3',dots:1,line:false,op:.35,r:2.5},{pts:B.roll,c:'#e8edf3'}],{marks:wmarks(),u:' kg'}):'<p class="mu">Geen Renpho-data.</p>'}</div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h2>Harde sets per week</h2>${barChart(ws,'#B58E34')}</div>
+<div class="card"><h2>Gewicht</h2>${B?lineChart([{pts:S.B.map(b=>({x:b.date,y:b.w})),c:'#141618',dots:1,line:false,op:.35,r:2.5},{pts:B.roll,c:'#141618'}],{marks:wmarks(),u:' kg'}):'<p class="mu">Geen Renpho-data.</p>'}</div></div>
 <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Sterkste progressie (e1RM)</h2><table>${tr.slice(0,6).map(row).join('')||'<tr><td class="mu">Te weinig sessies</td></tr>'}</table></div>
 <div class="card"><h2>Wat de app opvalt</h2>${insHTML(insights().filter(i=>i.t!=='good').slice(0,4))}</div></div>`},
 kracht(){const M=metrics(),names=Object.keys(M.ex).sort((a,b)=>M.ex[b].list.length-M.ex[a].list.length);if(!S.ex||!M.ex[S.ex])S.ex=names[0];const e=M.ex[S.ex],l=e.list,t=trend(l),u=e.bw?'reps':'kg',best=l.reduce((a,b)=>b.m>a.m?b:a,l[0]);
 return`<div style="margin-bottom:16px"><select id="exs">${names.map(n=>`<option ${n==S.ex?'selected':''}>${n}</option>`).join('')}</select></div>
 <div class="grid">${kpi(e.bw?'Beste reps in één set':'Beste geschatte 1RM',fmt(best.m),u,fd(best.date))}${kpi('Laatste sessie',fmt(l[l.length-1].m),u,fd(l[l.length-1].date))}${kpi('Verandering',t==null?'–':(t>=0?'+':'')+fmt(t),'%','begin vs. nu (gem. 3 sessies)',t>0?'up':t<0?'dn':'')}${kpi('Sessies',l.length,'','')}</div>
-<div class="card" style="margin-top:16px"><h2>${e.bw?'Reps':'Geschatte 1RM (Epley)'} per sessie</h2>${lineChart([{pts:l.map(x=>({x:x.date,y:x.m})),c:'#5c9eff',dots:1}],{u:' '+u,marks:imarks()})}</div>
+<div class="card" style="margin-top:16px"><h2>${e.bw?'Reps':'Geschatte 1RM (Epley)'} per sessie</h2>${lineChart([{pts:l.map(x=>({x:x.date,y:x.m})),c:'#B58E34',dots:1}],{u:' '+u,marks:imarks()})}</div>
 <div class="card" style="margin-top:16px"><h2>Laatste sessies (zwaarste set)</h2><table><tr><th>Datum</th><th class="n">Gewicht</th><th class="n">Reps</th><th class="n">Sets</th></tr>${l.slice(-8).reverse().map(x=>`<tr><td>${fd(x.date)}</td><td class="n">${fmt(x.top.w)} kg</td><td class="n">${x.top.r}</td><td class="n">${x.sets}</td></tr>`).join('')}</table></div>`},
 spier(){const M=metrics();return`<div class="card"><h2>Gemiddeld aantal sets per week (laatste 4 weken)</h2><p class="mu sm">Groene zone = 10–20 harde sets per week, de bandbreedte die in hypertrofie-onderzoek en door o.a. Jeff Nippard vaak als effectief wordt genoemd.</p>
-${GROUPS.map(g=>{const a=M.gAvg[g],c=a>=10&&a<=22?'#3f9d68':a<10?'#e8a13a':'#d8453b';return`<div class="mrow"><div>${g}</div><div class="trk"><div class="zone" style="left:${10/30*100}%;width:${10/30*100}%"></div><div class="fil" style="width:${Math.min(a,30)/30*100}%;background:${c}"></div></div><div class="n">${fmt(a)}</div></div>`}).join('')}</div>`},
+${GROUPS.map(g=>{const a=M.gAvg[g],c=a>=10&&a<=22?'#3F8A5A':a<10?'#B8902E':'#B5483D';return`<div class="mrow"><div>${g}</div><div class="trk"><div class="zone" style="left:${10/30*100}%;width:${10/30*100}%"></div><div class="fil" style="width:${Math.min(a,30)/30*100}%;background:${c}"></div></div><div class="n">${fmt(a)}</div></div>`}).join('')}</div>`},
 lichaam(){const B=bodyM();if(!B)return'<div class="card">Geen gewichtsdata gevonden.</div>';const ws=S.B,lo=Math.min(...ws.map(b=>b.w)),hi=Math.max(...ws.map(b=>b.w));
 return`<div class="grid">${kpi('Nu (7-daags gem.)',fmt(B.now),'kg',`laatste weging ${fd(B.last)}`)}${kpi('Tempo',B.sl==null?'–':(B.sl>=0?'+':'')+fmt(B.sl,2),'kg/week',B.pct==null?'':fmt(B.pct,2)+'% per week')}${kpi('Laagste / hoogste',fmt(lo)+' / '+fmt(hi),'kg',`${ws.length} wegingen`)}</div>
-<div class="card" style="margin-top:16px"><h2>Gewichtsverloop</h2>${lineChart([{pts:ws.map(b=>({x:b.date,y:b.w})),c:'#e8edf3',dots:1,line:false,op:.35,r:2.5},{pts:B.roll,c:'#e8edf3'}],{marks:wmarks(),u:' kg',h:280})}</div>
+<div class="card" style="margin-top:16px"><h2>Gewichtsverloop</h2>${lineChart([{pts:ws.map(b=>({x:b.date,y:b.w})),c:'#141618',dots:1,line:false,op:.35,r:2.5},{pts:B.roll,c:'#141618'}],{marks:wmarks(),u:' kg',h:280})}</div>
 <div class="card" style="margin-top:16px"><h2>Bulk/cut-inschatting</h2>${insHTML(insights().filter(i=>/bulk|Bulk|gewicht|groeit|daalt/i.test(i.h)))}</div>`},
 advies(){const cut=Date.now()-90*DAY,notes=S.W.filter(w=>w.notes.length).slice(-12).reverse(),sp=S.W.filter(w=>w.notes.some(n=>/spierpijn/i.test(n))&&+w.date>cut).length;
 return`<div class="grid g2"><div class="card"><h2>Training Intelligence</h2>${insHTML(insights())}</div>
@@ -268,7 +377,7 @@ return`<div class="grid g2"><div class="card"><h2>Training Intelligence</h2>${in
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const GOALS={bulk:'Hypertrofie: spiermassa opbouwen (6 maanden)',cut:'Afvallen met behoud van spiermassa',main:'Onderhoud',str:'Maximale kracht'};
 Object.assign(S,{P:{goal:'bulk',tw:'',pw:4,rw:1,h:'',age:'',exp:'',kcal:'',prot:'',sleep:'',inj:'@@FC6@@',city:'@@FC7@@',days:null},blk:[],grp:null,q:'',ans:null});
-const greet=()=>{const h=new Date().getHours();return(h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond')+'@@FC8@@'};
+const greet=()=>'Hey'+'@@FC8@@';
 const topDays=()=>{const c=[0,0,0,0,0,0,0];S.W.filter(w=>/^(Upper|Lower)/.test(w.title)).forEach(w=>c[w.date.getDay()]++);return c.map((n,d)=>[n,d]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>x[1])};
 const CYC=['Upper 1','Lower 1','Upper 2','Lower 2'];
 function plan(n){const P=S.P,today=new Date(new Date().setHours(0,0,0,0)),last=[...S.W].reverse().find(w=>CYC.includes(w.title));let nx=last?CYC.indexOf(last.title)+1:0;const pd=P.days||topDays(),st=new Date(wk(today)),out=[];
@@ -302,7 +411,7 @@ deload(){const s=stag().length;return`Een deload (halve sets, gewicht ~10% lager
 sets(){const M=metrics();return'Richtlijn: 10–20 harde sets per spiergroep per week, minimaal 2× per week getraind. Jouw gemiddelde: '+GROUPS.map(g=>`${g} ${fmt(M.gAvg[g])}`).join(', ')+'.'}};
 const QS=[['eat','Wat moet ik eten voor mijn doel?'],['cut','Moet ik gaan cutten?'],['sets','Train ik genoeg per spiergroep?'],['deload','Wanneer een deload?'],['miss','Wat als ik een training mis?'],['run','Hoe combineer ik hardlopen?']];
 function summary(){const M=metrics(),B=bodyM(),P=S.P;return`@@FC11@@' kg, trend '+(B.sl==null?'onbekend':fmt(B.sl,2)+' kg/week'):'onbekend'}. Eiwit ${P.prot||'?'} g, kcal ${P.kcal||'?'}, slaap ${P.sleep||'?'} u. Beperkingen: ${P.inj||'geen'}.\nSets/week per groep: ${GROUPS.map(g=>g+' '+fmt(M.gAvg[g])).join(', ')}.\nSterkte-trend (e1RM, begin→nu): ${Object.entries(M.ex).filter(([,e])=>e.list.length>=6&&!e.bw).map(([n,e])=>n+' '+fmt(trend(e.list))+'%').join('; ')}.\nStagnerend: ${stag().join(', ')||'geen'}.\nRecente notities: ${S.W.filter(w=>w.notes.length).slice(-6).map(w=>fd(w.date)+': '+w.notes.join(' / ')).join(' | ')}\nGeef me science-based advies op maat.`}
-const mrow=g=>{const M=metrics(),a=M.gAvg[g],c=a>=10&&a<=22?'#3f9d68':a<10?'#e8a13a':'#d8453b';return`<div class="mrow link" data-g="${g}"><div>${g}</div><div class="trk"><div class="zone" style="left:33.3%;width:33.3%"></div><div class="fil" style="width:${Math.min(a,30)/30*100}%;background:${c}"></div></div><div class="n">${fmt(a)} ›</div></div>`};
+const mrow=g=>{const M=metrics(),a=M.gAvg[g],c=a>=10&&a<=22?'#3F8A5A':a<10?'#B8902E':'#B5483D';return`<div class="mrow link" data-g="${g}"><div>${g}</div><div class="trk"><div class="zone" style="left:33.3%;width:33.3%"></div><div class="fil" style="width:${Math.min(a,30)/30*100}%;background:${c}"></div></div><div class="n">${fmt(a)} ›</div></div>`};
 function spier(){const M=metrics();if(!S.grp)return`<div class="card"><h2>Kies een spiergroep</h2><p class="mu sm">Gemiddeld aantal sets per week (laatste 4 weken). Groene zone = 10–20 harde sets, de bandbreedte die in hypertrofie-onderzoek als effectief naar voren komt. Klik een groep voor de oefeningen.</p>${GROUPS.map(mrow).join('')}</div>`;
 const g=S.grp,from=M.cw-28*DAY,a=M.gAvg[g],rows=Object.entries(M.ex).filter(([n])=>grp(n)==g).map(([n,e])=>({n,e,s:sum(S.W.filter(w=>+w.date>=from&&wk(w.date)<M.cw).map(w=>w.sets.filter(x=>x.ex==n).length))/4,t:trend(e.list)})).sort((x,y)=>y.s-x.s);
 return`<p><a href="#" data-g="">‹ Alle spiergroepen</a></p><div class="card"><h2>${g}: ${fmt(a)} sets per week</h2><p class="mu sm">${a<10?'Onder de 10 sets: ruimte om volume toe te voegen.':a>22?'Boven de ~20 sets: let op herstel.':'Je zit in de effectieve zone.'} Klik een oefening voor het verloop.</p><table><tr><th>Oefening</th><th class="n">Sets/wk</th><th class="n">Sessies</th><th class="n">Trend</th></tr>${rows.map(r=>`<tr class="link" data-ex="${r.n}"><td>${r.n}</td><td class="n">${fmt(r.s)}</td><td class="n">${r.e.list.length}</td><td class="n ${r.t>0?'up':r.t<0?'dn':''}">${r.t==null?'–':(r.t>=0?'+':'')+fmt(r.t)+'%'}</td></tr>`).join('')}</table></div>`}
@@ -362,7 +471,7 @@ const pr=Object.values(M.ex).filter(e=>!e.bw&&e.list.some(x=>+x.date>Date.now()-
 T.push({h:'Nieuwe records',v:pr,u:'oefeningen met PR (28 dagen)',p:pr>=3?'Mooi: je zit in een goede groeiperiode.':'Weinig records de afgelopen maand.',a:pr>=3?'Niets, doorgaan.':'Check slaap en eiwit; overweeg een deload als je ook moe bent.',s:pr>=3?0:2});
 return T.sort((a,b)=>b.s-a.s)}
 const truthsHTML=()=>`<div class="sect">Wat je data écht zegt</div><div class="grid">${truths().slice(0,6).map(t=>`<div class="card tr"><div class="sm mu">${t.h}</div><div class="v">${t.v} <span class="u">${t.u}</span></div><p>${t.p}</p><p class="ad"><b>Anders:</b> ${t.a}</p></div>`).join('')}</div><div class="sect">Verloop</div>`;
-const spark=l=>{const v=l.slice(-12).map(x=>x.m),mn=Math.min(...v),r=(Math.max(...v)-mn)||1;return`<svg viewBox="0 0 100 28" style="height:30px;margin:6px 0"><path d="M${v.map((y,i)=>`${i*100/Math.max(v.length-1,1)},${26-(y-mn)/r*24}`).join('L')}" fill="none" stroke="#5c9eff" stroke-width="2"/></svg>`};
+const spark=l=>{const v=l.slice(-12).map(x=>x.m),mn=Math.min(...v),r=(Math.max(...v)-mn)||1;return`<svg viewBox="0 0 100 28" style="height:30px;margin:6px 0"><path d="M${v.map((y,i)=>`${i*100/Math.max(v.length-1,1)},${26-(y-mn)/r*24}`).join('L')}" fill="none" stroke="#B58E34" stroke-width="2"/></svg>`};
 function exGrid(){const rows=Object.entries(metrics().ex).filter(([,e])=>e.list.length>=3).map(([n,e])=>({n,e,t:trend(e.list)})).sort((a,b)=>(a.t??0)-(b.t??0));
 return`<div class="sect">Oefeningen, van achterblijver naar stijger</div><div class="grid">${rows.map(r=>{const lab=r.t==null?'Nieuw':r.t>3?'Stijgt':r.t<-2?'Daalt':'Vlak';return`<div class="card link" data-ex="${r.n}"><div class="sm mu">${grp(r.n)}</div><b>${r.n.replace(/ \((.*)\)/,' · $1')}</b>${spark(r.e.list)}<div class="sm ${r.t>3?'up':r.t<-2?'dn':'wa'}">${lab}${r.t==null?'':' · '+(r.t>=0?'+':'')+fmt(r.t)+'%'}</div></div>`}).join('')}</div>`}
 const kr0=VIEWS.kracht;VIEWS.kracht=()=>S.open?`<p><a href="#" data-back="1">‹ Alle oefeningen</a></p>`+kr0().replace(/<div style="margin-bottom:16px"><select[\s\S]*?<\/select><\/div>/,''):exGrid();
@@ -511,7 +620,7 @@ const wn=nm.filter(n=>st(n).l=='Traag'||BADS.includes(st(n).s))[0];if(wn)T.push(
 if(!P.pantry)T.push({h:'Vertel wat je in huis hebt',p:'Dan krijg je shake- en maaltijdideeën op maat',t:'prof'});
 return{G:G.slice(0,4),A:A.slice(0,4),T:T.slice(0,4),w8,B,tw,nx}}
 function dash(){const D=dashLists(),M=metrics(),P=S.P,wk26=Math.min(26,Math.floor((Date.now()-S.start)/(7*DAY))+1),col=(h,c,l,e)=>`<div class="card dc ${c}"><h2>${h}</h2>${l.length?l.map(i=>`<div class="di link ${i.c||''}" data-t="${i.t}"><b>${i.h}</b><span>${i.p}</span></div>`).join(''):`<p class="mu sm">${e}</p>`}</div>`;
-return`<div class="dash"><div class="card hero top"><div class="hl"><div class="mu2">Week ${wk26} van 26 · ${GOALS[P.goal]}</div><h2 class="big">${greet()}</h2><p class="ctx">${ctx()}</p></div><div class="stats"><div><span>${M.thisWeek.n}/${P.pw}</span>deze week</div><div><span>${D.B?fmt(D.B.now):'–'}</span>kg${D.B&&D.B.sl!=null?` · ${D.B.sl>=0?'+':''}${fmt(D.B.sl,2)}/wk`:''}</div><div><span>${D.tw.p?fmt(D.tw.p,0):'–'}</span>g eiwit vandaag</div><div><span>${S.shk.filter(d=>d>=dstr(new Date(Date.now()-6*DAY))).length}/7</span>shakes</div></div></div>
+const dt=new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});return`<div class="dash"><div class="hero top"><div class="hl"><div class="mu2">${dt[0].toUpperCase()+dt.slice(1)} · week ${wk26} van 26</div><h2 class="big">${greet()}</h2><p class="ctx">${ctx()}</p><button class="pr go" data-t="training">Start training</button></div><div class="stats"><div><span>${M.thisWeek.n}/${P.pw}</span>deze week</div><div><span>${D.B?fmt(D.B.now):'–'}</span>kg${D.B&&D.B.sl!=null?` · ${D.B.sl>=0?'+':''}${fmt(D.B.sl,2)}/wk`:''}</div><div><span>${D.tw.p?fmt(D.tw.p,0):'–'}</span>g eiwit vandaag</div><div><span>${S.shk.filter(d=>d>=dstr(new Date(Date.now()-6*DAY))).length}/7</span>shakes</div></div></div>
 ${col('Gaat goed','g',D.G,'Nog niets om te vieren, maar de data groeit.')}${col('Aandacht','r',D.A,'Geen rode vlaggen.')}${col('Actiepunten','b',D.T,'Alles bijgewerkt.')}</div>`}
 /* ---------- planning (maandweergave) ---------- */
 function plan_(){const m=S.mo||(S.mo=new Date(new Date().getFullYear(),new Date().getMonth(),1)),pl=plan(70),map={};pl.forEach(w=>w.days.forEach(x=>map[x.k]=x));const t0=dstr(new Date()),y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1),st=new Date(first);st.setDate(1-(first.getDay()+6)%7);
@@ -626,7 +735,7 @@ if(g=='plan'){const rem=plan()[0].days.filter(x=>x.t).length;return`Deze week st
 const tipG=k=>({training:'training',kracht:'training',spier:'training',log:'training',verloop:'training',voeding:'voeding',meals:'voeding',shake:'voeding',lichaam:'lichaam'@@FC137@@'lichaam',plan:'plan',agenda:'plan'})[k];
 const tipHTML=g=>`<div class="tip"><b>Tip voor jou</b><span>${esc(S.tip[g]&&S.tip[g].d==dstr(new Date())?S.tip[g].t:ruleTip(g))}</span>${S.sample?`<a href="#" data-aitip="${g}">Persoonlijker met Claude</a>`:''}</div>`;
 /* ---------- dashboard snel loggen ---------- */
-const quick=()=>{const t=dstr(new Date());return`<div class="card quick top"><div class="q1"><label>Gewicht</label><input id="wk2" inputmode="decimal" placeholder="kg"><button class="pr" data-wadd="2">Opslaan</button></div><div class="q1"><label>Shake vandaag</label><button class="chip ${S.shk.includes(t)?'on':''}" data-shk="${t}">${S.shk.includes(t)?'✓ Gedronken':'Gedronken?'}</button></div><div class="q1 grow"><label>Eten, 1 tik</label><div class="chips2" style="margin:0">${suggest(3).map(x=>`<button class="chip" data-sadd="${esc(x.n)}">+ ${esc(short(x.n)).slice(0,24)}</button>`).join('')}<button class="chip" data-t="voeding">Meer…</button></div></div><div class="q1"><button class="pr" data-t="training">Start training</button></div></div>`};
+const quick=()=>{const t=dstr(new Date());return`<div class="card quick top"><div class="q1"><label>Gewicht</label><input id="wk2" inputmode="decimal" placeholder="kg"><button class="pr" data-wadd="2">Opslaan</button></div><div class="q1"><label>Shake vandaag</label><button class="chip ${S.shk.includes(t)?'on':''}" data-shk="${t}">${S.shk.includes(t)?'✓ Gedronken':'Gedronken?'}</button></div><div class="q1 grow"><label>Eten, 1 tik</label><div class="chips2" style="margin:0">${suggest(3).map(x=>`<button class="chip" data-sadd="${esc(x.n)}">+ ${esc(short(x.n)).slice(0,24)}</button>`).join('')}<button class="chip" data-t="voeding">Meer…</button></div></div></div>`};
 const d0=VIEWS.dash;VIEWS.dash=()=>d0().replace('<div class="card dc g">',quick()+'<div class="card dc g">');
 const dl0=dashLists;dashLists=function(){const r=dl0();if(!S.lbk||Date.now()-S.lbk>7*DAY)r.T=[...r.T.slice(0,3),{h:'Maak een back-up',p:S.lbk?`Laatste ${Math.floor((Date.now()-S.lbk)/DAY)} dagen geleden`:'@@FC138@@',t:'prof'}];return r};
 @@FC139@@
