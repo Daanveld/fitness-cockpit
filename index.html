@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fitness Cockpit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a2d32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cockpit">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  :root{--bg:#2a2d32;--pn:#343840;--ln:#464b54;--tx:#eef0f3;--mu:#a3aab4;--a:#3d8bff;--r:#e0584d}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Bahnschrift","Segoe UI","Helvetica Neue",Arial,sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:24px env(safe-area-inset-right) 24px env(safe-area-inset-left)}
+  .box{width:100%;max-width:360px}
+  h1{font-size:28px;margin:0 0 4px;letter-spacing:.5px}
+  h1 b{color:var(--a)}
+  p{color:var(--mu);margin:0 0 24px}
+  label{display:block;font-size:13px;color:var(--mu);margin:14px 0 6px}
+  input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit}
+  input:focus{outline:2px solid var(--a);outline-offset:1px;border-color:var(--a)}
+  button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:10px;background:var(--a);color:#0d1a2e;font:inherit;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .msg{min-height:22px;margin-top:14px;font-size:14px;color:var(--mu)}
+  .msg.err{color:var(--r)}
+  #login{display:none}
+  .spin{width:28px;height:28px;border:3px solid var(--ln);border-top-color:var(--a);border-radius:50%;animation:s 0.8s linear infinite;margin:0 auto 14px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  #wait{text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="wait"><div class="spin"></div><div class="msg" id="wmsg">Cockpit opstarten…</div></div>
+  <form id="login" autocomplete="on">
+    <h1>Fitness <b>Cockpit</b></h1>
+    <p>Log in om je data te laden.</p>
+    <label for="em">E-mail</label>
+    <input id="em" type="email" autocomplete="username" required inputmode="email">
+    <label for="pw">Wachtwoord</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button id="go" type="submit">Inloggen</button>
+    <div class="msg" id="lmsg"></div>
+  </form>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="fc-core.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

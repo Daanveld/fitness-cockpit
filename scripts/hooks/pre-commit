@@ -1,0 +1,3 @@
+#!/bin/sh
+# Installeren: git config core.hooksPath scripts/hooks
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(git rev-parse --show-toplevel)/scripts/privacy-guard.ps1"

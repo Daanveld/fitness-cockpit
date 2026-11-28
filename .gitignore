@@ -8,6 +8,9 @@ data/
 history/
 backup/
 *_private.sql
+*_private.txt
+*_private.json
+*_private.html
 
 # Geheimen
 .env

@@ -63,7 +63,9 @@ foreach ($r in $hevyRows) {
 }
 
 # ---------------- Renpho ----------------
-$renphoRows = Import-Csv -Path (Join-Path $HistoryDir 'RENPHO Health-Daan.csv') -Encoding UTF8
+$renphoFile = Get-ChildItem -Path $HistoryDir -Filter 'RENPHO*.csv' | Select-Object -First 1
+if (-not $renphoFile) { throw "Geen RENPHO*.csv gevonden in $HistoryDir" }
+$renphoRows = Import-Csv -Path $renphoFile.FullName -Encoding UTF8
 $weights = foreach ($r in $renphoRows) {
   [pscustomobject]@{
     measured = ConvertTo-LocalTs "$($r.Date) $($r.Time)" 'yyyy.MM.dd HH:mm:ss'

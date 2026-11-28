@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Test: fc-core</title>
+<style>body{font:14px/1.5 monospace;background:#2a2d32;color:#eef0f3;padding:20px}.ok{color:#4cb67f}.bad{color:#e0584d}pre{white-space:pre-wrap}</style>
+<h1>fc-core tests</h1>
+<div id="out"></div>
+<script src="../fc-core.js"></script>
+<script>
+(async () => {
+  const out = document.getElementById('out'), res = [];
+  const t = (name, ok, info) => res.push({ name, ok, info: info || '' });
+  const fx = await (await fetch('fixture_private.json')).json();
+
+  // 1. Hevy-CSV uit Supabase-rijen moet exact gelijk zijn aan de oude ingebakken CSV
+  const genW = FC.rowsToHevyCSV(fx.w);
+  const norm = s => s.replace(/\r/g, '').replace(/\n+$/, '');
+  // De oude app had een oudere export ingebakken; Supabase heeft een nieuwere.
+  // Eis: kop gelijk en ALLE oude regels staan exact (zelfde tekst, zelfde volgorde) achteraan in de nieuwe.
+  {
+    const a = norm(genW).split('\n'), h = norm(fx.histW).split('\n');
+    const i = a.findIndex((x, k) => x !== h[k]);
+    t('Trainingen-CSV tekst-exact gelijk aan Hevy-exportbestand', i === -1 && a.length === h.length,
+      i === -1 ? `${a.length - 1} sets` : `regel ${i}:\nnieuw: ${a[i]}\nexport: ${h[i]}`);
+  }
+  {
+    // weight_kg leeg of 0 is voor de app hetzelfde (parseFloat(x)||0)
+    const sem = l => l.replace(/(,"(?:normal|warmup|dropset|failure)",)(0)?,/, '$1,');
+    const a = norm(genW).split('\n').map(sem), b = norm(fx.origW).split('\n').map(sem);
+    const tail = a.slice(a.length - (b.length - 1));
+    const i = tail.findIndex((x, k) => x !== b[k + 1]);
+    const ok = a[0] === b[0] && i === -1;
+    t('Alle oude ingebakken regels inhoudelijk aanwezig', ok,
+      ok ? `oud ${b.length - 1} sets (t/m ${b[1].split('","')[1]}), nieuw ${a.length - 1} sets (t/m ${a[1].split('","')[1]})`
+         : `eerste verschil:\nnieuw: ${tail[i]}\noud:   ${b[i + 1]}`);
+  }
+
+  // 2. Gewicht: alle oude (datum, tijd, gewicht) zitten in de nieuwe
+  const pick = csv => { const L = csv.trim().split('\n'), h = L[0].split(','), di = h.indexOf('Date'), wi = h.indexOf('Weight(kg)'), ti = h.indexOf('Time');
+    return L.slice(1).map(l => { const c = l.split(','); return c[di] + '|' + c[ti] + '|' + parseFloat(c[wi]).toFixed(2); }); };
+  const gw = new Set(pick(FC.rowsToRenphoCSV(fx.r))), ow = pick(fx.origR), missW = ow.filter(x => !gw.has(x));
+  t('Gewicht: alle oude wegingen exact aanwezig', missW.length === 0,
+    missW.length ? 'mist: ' + missW.slice(0, 5).join(', ') : `oud ${ow.length}, nieuw ${gw.size}`);
+
+  // 3. Terugzetten van persoonlijke teksten
+  const a = FC.assemble('x@@FC1@@y<!--FC:BOOT-->z</head>', { tokens: { '@@FC1@@': 'A$&B' } }, '[boot$1]', '[head]');
+  t('Labels terugzetten (ook met $-tekens)', a.html === 'xA$&By[boot$1]z[head]</head>' && a.missing === 0, a.html);
+  t('Ontbrekend label wordt gemeld', FC.assemble('@@FC9@@', { tokens: {} }).missing === 1);
+
+  // 4. Vaste UUID
+  const u1 = await FC.stableUuid('newW:123'), u2 = await FC.stableUuid('newW:123'), u3 = await FC.stableUuid('newW:124');
+  t('Vaste UUID: zelfde invoer = zelfde id', u1 === u2 && u1 !== u3 && /^[0-9a-f-]{36}$/.test(u1), u1);
+
+  // 5. App-invoer -> rij -> app-vorm
+  const wo = { date: '2031-11-28T17:00:00.000Z', end: '2031-11-28T18:00:00.000Z', title: 'Upper 1', notes: ['n1'],
+               sets: [{ ex: 'Pull Up', w: 0, r: 8 }, { ex: 'Pull Up', w: 0, r: 7 }, { ex: 'Bench Press (Barbell)', w: 60, r: 10 }] };
+  const row = FC.workoutToRow(wo), back = FC.rowToWorkout(row);
+  t('Training heen en terug', JSON.stringify(back.sets) === JSON.stringify(wo.sets) && row.exercises.length === 2 && back.title === 'Upper 1', JSON.stringify(row.exercises));
+  const mr = FC.mealToRow({ d: '2031-11-28', n: 'Test', k: 812.4, p: 55.25, t: 1764340000000.123 });
+  t('Maaltijd naar rij', mr.kcal === 812 && mr.protein_g === 55.3 && mr.is_estimate === true, JSON.stringify(mr));
+  t('Hevy-datumformaat (wintertijd)', FC.hevyDate('2031-11-26T17:57:00Z') === '26 Nov 2031, 18:57', FC.hevyDate('2031-11-26T17:57:00Z'));
+  t('Hevy-datumformaat (zomertijd)', FC.hevyDate('2031-07-01T08:05:00Z') === '1 Jul 2031, 10:05', FC.hevyDate('2031-07-01T08:05:00Z'));
+
+  const bad = res.filter(r => !r.ok).length;
+  out.innerHTML = `<h2 class="${bad ? 'bad' : 'ok'}">${bad ? bad + ' MISLUKT' : 'ALLES GOED'} (${res.length} tests)</h2>` +
+    res.map(r => `<pre class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'} ${r.name}${r.info ? '\n   ' + r.info.replace(/</g, '&lt;') : ''}</pre>`).join('');
+  document.title = bad ? 'FAIL' : 'PASS';
+})().catch(e => { document.getElementById('out').textContent = 'FOUT: ' + e.stack; document.title = 'ERROR'; });
+</script>
