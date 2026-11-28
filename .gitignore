@@ -1,0 +1,23 @@
+# Persoonlijke data en context: NOOIT in de (openbare) repo
+legacy/
+CLAUDE.md
+*.csv
+*.zip
+*.ics
+data/
+history/
+backup/
+
+# Geheimen
+.env
+.env.*
+!.env.example
+supabase/.temp/
+*recovery-codes*
+
+# Systeem / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
