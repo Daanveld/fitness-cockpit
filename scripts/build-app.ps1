@@ -96,9 +96,10 @@ $json = [ordered]@{ version = 1; built = (Get-Date).ToString('s'); tokens = $pac
 [IO.File]::WriteAllText($outJson, $json, $utf8)
 $sql = "-- Persoonlijk pakket voor de app (PRIVE). Plakken in Supabase SQL Editor en Run.`n" +
        "insert into public.kv (user_id, key, value, device)`n" +
-       "select id, 'personal_pack', `$p`$$json`$p`$::jsonb, 'build-script'`n" +
-       "from auth.users order by created_at limit 1;`n" +
-       "select key, jsonb_object_length(value->'tokens') as aantal_teksten, created_at from public.kv_current where key = 'personal_pack';`n"
+       "select u.id, 'personal_pack', `$p`$$json`$p`$::jsonb, 'build-script'`n" +
+       "from (select id from auth.users order by created_at limit 1) u`n" +
+       "where not exists (select 1 from public.kv_current k where k.user_id = u.id and k.key = 'personal_pack' and k.value = `$p`$$json`$p`$::jsonb);`n" +
+       "select key, (select count(*) from jsonb_object_keys(value->'tokens')) as aantal_teksten, created_at from public.kv_current where key = 'personal_pack';`n"
 [IO.File]::WriteAllText($outSql, $sql, $utf8)
 
 "OK: exact-gelijk-controle geslaagd"

@@ -68,7 +68,7 @@
   }
 
   function showLogin(msg) {
-    $('wait').style.display = 'none'; $('login').style.display = '';
+    $('wait').style.display = 'none'; $('login').style.display = 'block';
     $('lmsg').textContent = msg || ''; $('lmsg').className = 'msg' + (msg ? ' err' : '');
     $('em').focus();
   }
