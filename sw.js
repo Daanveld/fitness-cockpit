@@ -2,7 +2,7 @@
    - Eigen bestanden: eerst netwerk (altijd de nieuwste versie), anders uit de cache.
    - Supabase-bibliotheek (CDN): uit de cache, op de achtergrond bijwerken.
    - Database-verkeer (supabase.co) gaat er nooit doorheen. */
-const CACHE = 'fc-v1';
+const CACHE = 'fc-v2';
 const SHELL = ['./', 'index.html', 'config.js', 'fc-core.js', 'loader.js', 'shim.js',
                'app/app.template.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png'];
 const CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
