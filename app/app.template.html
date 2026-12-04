@@ -514,6 +514,39 @@ body.act6 main{padding-bottom:120px}
 .dz-shk{margin:8px 16px 0;border-top:1px solid var(--ln2)}
 @media(max-width:860px){.dz-ml{grid-auto-columns:42%}}
 @media(min-width:861px){.dz6 .dz-food6{grid-column:span 2}}
+/* ===== Laag v7 ===== */
+.a5-h{position:static!important;top:auto!important}
+.a5-bt{display:flex;gap:8px;align-items:center;flex:none}
+.a5-h .a5-cx{min-height:44px;padding:0 14px;border:1px solid #DDD6CA!important;background:#fff!important;color:var(--mu)!important;border-radius:12px!important;font-weight:600}
+@media(max-width:400px){.a5-top{flex-wrap:wrap}.a5-top>div{flex-basis:100%}.a5-bt{width:100%}.a5-bt button{flex:1}}
+.sw7{position:relative;overflow:hidden;border-radius:10px;display:block}
+.sw7>.s5,.sw7>.sw7m{position:relative;z-index:1;touch-action:pan-y;background:#fff}
+.sw7>.s5.dn{background:#ECF3EF}.sw7>.s5.nx{background:#F9F6EF}
+.sw7 .sw7-del{position:absolute;right:0;top:0;bottom:0;width:76px;display:flex;align-items:center;justify-content:center;border:0!important;border-radius:0!important;background:var(--r)!important;color:#fff!important;padding:0!important;min-height:0!important;visibility:hidden;z-index:0}
+.sw7.on .sw7-del{visibility:visible}
+.sw7-del svg{width:22px;height:22px}
+.sw7.on{-webkit-user-select:none;user-select:none}
+.lg-w summary.sw7{display:block;padding:0;border-radius:0}
+.lg-w .sw7m{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:12px;padding:14px 16px}
+.ask7 .ask7-d{background:var(--r)!important;color:#fff!important}
+.ask7 .ask7-no{display:block;width:100%;margin-top:6px;min-height:48px;background:none!important;border:0!important;color:var(--mu)!important;font-weight:600;font-size:16px}
+.sn7{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bar,0px) + 18px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;gap:12px;align-items:center;background:var(--tx);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);font-size:15px;white-space:nowrap}
+.sn7 button{background:none!important;border:0!important;color:#E7D3A0!important;font-weight:700;min-height:38px;padding:0 10px!important}
+.sh7{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;animation:ch6in .2s both}
+.sh7.out{animation:ch6out .2s both}
+.sh7-bg{position:absolute;inset:0;background:rgba(20,22,24,.45)}
+.sh7-p{position:relative;width:min(520px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:sh7up .32s cubic-bezier(.2,1,.3,1) both}
+@keyframes sh7up{from{transform:translateY(100%)}}
+.sh7-g{width:40px;height:5px;border-radius:3px;background:#DDD6CA;margin:0 auto 12px}
+.sh7-p h3{margin:0 4px 6px;font-size:20px;font-weight:700;color:var(--tx)}
+.sh7 .sh7-o{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 4px!important;min-height:66px;border:0!important;border-bottom:1px solid var(--ln2)!important;border-radius:0!important;background:none!important;color:var(--tx)!important}
+.sh7 .sh7-o .chev5{margin-left:auto;color:#B3AB9D}
+.sh7-i{width:42px;height:42px;border-radius:12px;background:#F4F0E9;display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;font-weight:600;color:var(--a2)}.sh7-i svg{width:22px;height:22px}
+.sh7-t{min-width:0}.sh7-t b{display:block;font-size:16px;font-weight:600}.sh7-t small{font-size:13px;color:var(--mu)}
+.sh7-t em{font-style:normal;font-size:12px;font-weight:600;color:var(--a2);background:rgba(181,142,52,.14);border-radius:6px;padding:2px 6px;margin-left:6px}
+.sh7 .sh7-x{display:block;width:100%;margin-top:12px;min-height:50px;border:0!important;border-radius:14px!important;background:#F4F0E9!important;color:var(--tx)!important;font-weight:600;font-size:16px}
+@media(min-width:861px){.sh7{align-items:center}.sh7-p{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.sh7,.sh7-p{animation:none!important}}
 </style></head><body>
 <header><div class="hd-l"><div class="brand">Fitness <b>Cockpit</b></div><div id="pt" class="ptitle"></div><h1 id="hi">@@FC1@@</h1><div class="mu sm" id="st" hidden>Gegevens laden…</div></div>
 <div class="hd-r"><span id="sy" class="sync"></span><button class="ic" data-t="coach" aria-label="Coach"></button><button class="ic" data-t="prof" aria-label="Profiel"></button><button id="pick" hidden></button><button id="ref" hidden></button><button id="files" hidden></button><input type="file" id="fi" accept=".csv,.json,.ics" multiple hidden></div></header>
@@ -806,7 +839,7 @@ readDir=async function(h,quiet){const fs=[];for await(const[n,e]of h.entries())i
 async function auto(){try{const h=S.dh||(S.dh=await kvGet('dir'));if(!h)return;if((await h.queryPermission({mode:'read'}))!=='granted'){if(!S.warned){S.warned=1;toast('Klik op “Gegevens vernieuwen” om automatisch bijwerken te activeren')}return}await readDir(h,true)}catch(e){}}
 setInterval(auto,30000);addEventListener('focus',auto);
 document.addEventListener('click',e=>{const c=e.target.closest('[data-shk]');if(!c)return;const k=c.dataset.shk,i=S.shk.indexOf(k);i<0?S.shk.push(k):S.shk.splice(i,1);kvSet('shk',S.shk);render()});
-const KEYS=['prof','blk','chat','shk','start','newW','newB','meals','fav','rate','flt','draft','cx','cal','lbk'];
+const KEYS=['prof','blk','chat','shk','start','newW','newB','meals','fav','rate','flt','draft','cx','cal','lbk','hid'];
 Object.assign(S,{cal:{ev:[]},NW:[],NB:[],meals:[],rate:{},flt:{st:'all',g:'all'},act:null,cx:[],db:null,uid:null,sample:null,mo:null,tab:'dash',fav:[{n:'@@FC63@@',k:500,p:35,est:1},{n:'@@FC76@@',k:800,p:55,est:1}]});
 Object.assign(S.P,{injDate:'@@FC77@@',injSaved:1,pantry:'',vac:[{from:'@@FC78@@',to:'@@FC79@@',note:'@@FC80@@',extra:['@@FC81@@','@@FC82@@']}]});
 RULES.unshift([/calf/i,'Kuiten'],[/hip thrust|glute/i,'Heupen'],[/face pull|reverse fly|rear delt|external rotation/i,'@@FC2@@']);
@@ -816,8 +849,8 @@ const extraB=()=>S.NB.map(x=>({date:new Date(x.d),w:x.w}));
 const rebuild=()=>setData(S.txt.w,S.txt.r,S.src);
 const inVac=k=>(S.P.vac||[]).some(v=>k>=v.from&&k<=v.to);
 const HOL={'@@FC85@@':'1e Kerstdag','@@FC86@@':'2e Kerstdag','@@FC87@@':'Nieuwjaar','@@FC88@@':'Goede Vrijdag','@@FC89@@':'1e Paasdag','@@FC90@@':'2e Paasdag','@@FC91@@':'Koningsdag','@@FC92@@':'Bevrijdingsdag','@@FC93@@':'Hemelvaart','@@FC94@@':'1e Pinksterdag','@@FC95@@':'2e Pinksterdag','@@FC96@@':'1e Kerstdag','@@FC97@@':'2e Kerstdag'};
-let sv=(k)=>kvSet(k,({prof:S.P,blk:S.blk,chat:S.chat,shk:S.shk,newW:S.NW,newB:S.NB,meals:S.meals,fav:S.fav,rate:S.rate,flt:S.flt,draft:S.act,cx:S.cx,cal:S.cal,lbk:S.lbk})[k]);
-function apply(L){if(L.prof)Object.assign(S.P,L.prof);if(L.blk)S.blk=L.blk;if(L.chat)S.chat=L.chat;if(L.shk)S.shk=L.shk;if(L.start)S.start=L.start;if(L.newW)S.NW=L.newW;if(L.newB)S.NB=L.newB;if(L.meals)S.meals=L.meals;if(L.fav)S.fav=L.fav;if(L.rate)S.rate=L.rate;if(L.flt)S.flt=L.flt;if(L.draft)S.act=L.draft;if(L.cx)S.cx=L.cx;if(L.cal)S.cal=L.cal;if(L.lbk)S.lbk=L.lbk}
+let sv=(k)=>kvSet(k,({prof:S.P,blk:S.blk,chat:S.chat,shk:S.shk,newW:S.NW,newB:S.NB,meals:S.meals,fav:S.fav,rate:S.rate,flt:S.flt,draft:S.act,cx:S.cx,cal:S.cal,lbk:S.lbk,hid:S.hid})[k]);
+function apply(L){if(L.prof)Object.assign(S.P,L.prof);if(L.blk)S.blk=L.blk;if(L.chat)S.chat=L.chat;if(L.shk)S.shk=L.shk;if(L.start)S.start=L.start;if(L.newW)S.NW=L.newW;if(L.newB)S.NB=L.newB;if(L.meals)S.meals=L.meals;if(L.fav)S.fav=L.fav;if(L.rate)S.rate=L.rate;if(L.flt)S.flt=L.flt;if(L.draft)S.act=L.draft;if(L.cx)S.cx=L.cx;if(L.cal)S.cal=L.cal;if(L.lbk)S.lbk=L.lbk;if(L.hid)S.hid=L.hid}
 async function boot(){const L={};for(const k of KEYS)L[k]=await kvGet(k);apply(L);if(!L.start)kvSet0('start',S.start);const c=await kvGet('cache');setData(c?c.w:DEF.w,c?c.r:DEF.r,'Hevy-export + app');
 try{S.sample=window.claude?await claude.use('sample'):null;S.db=window.claude?await claude.use('db'):null;const u=window.claude?await claude.use('user'):null;S.uid=u?await u.id():null}catch(e){}
 await connectDb(L)}
@@ -1175,7 +1208,7 @@ setInterval(()=>{const r=document.getElementById('rest6');if(!r||!S.act)return;c
 document.addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(!c||!S.act)return;const[i,j]=c.dataset.ck.split(':').map(Number),was=S.act.ex[i]&&S.act.ex[i].sets[j]&&S.act.ex[i].sets[j].d;S._rd=0;
  setTimeout(()=>{const a=S.act;if(!a||!a.ex[i])return;const s=a.ex[i].sets[j];if(!s||!s.d||was)return;const e=a.ex[i],hist=[];S.W.forEach(w=>w.sets.forEach(x=>{if(x.ex==e.n)hist.push(x)}));const bw=e.sets.every(x=>!+x.w)&&hist.every(x=>!x.w),done=e.sets.map(x=>x.d?x:{w:0,r:0}),pr=prJudge(hist,done,bw)[j];
   S._cel=S._cel||{};const k=e.n+':'+(+s.w||0)+':'+(+s.r||0)+':'+pr.join(',');if(pr.length&&!S._cel[k]){S._cel[k]=1;cheer({icon:bigMedal,t:'Nieuw record!',s:`${esc(short(e.n))} · ${s.w?fmt(+s.w)+' kg × ':''}${s.r} reps`,html:`<div class="ch6-tags">${prTags(pr)}</div>`})}
-  const n=nextSet();if(n){const rows=[...document.querySelectorAll(`.ex5[data-exi="${n.i}"] .s5:not(.hd)`)],row=rows[n.j];document.querySelectorAll('.s5.nx').forEach(x=>x.classList.remove('nx'));if(row){row.classList.add('nx');row.scrollIntoView({behavior:'smooth',block:'center'})}}
+  const n=nextSet();if(n){const rows=[...document.querySelectorAll(`.ex5[data-exi="${n.i}"] .s5:not(.hd)`)],row=rows[n.j];document.querySelectorAll('.s5.nx').forEach(x=>x.classList.remove('nx'));if(row)row.classList.add('nx')}
   else cheer({small:1,icon:okIcon,t:'Alle sets afgevinkt',s:'Tik op Afronden voor je samenvatting'})},60)},true);
 
 /* --- afronden: samenvatting met records --- */
@@ -1210,6 +1243,83 @@ VIEWS.dash=()=>{const D=dashLists(),M=metrics(),P=S.P,now=new Date(),t=dstr(now)
  <div class="dz-r dz-shk"><span>Shake vandaag</span><button class="dz-tg ${S.shk.includes(t)?'on':''}" data-shk="${t}">${S.shk.includes(t)?'Gedronken':'Nog niet'}</button></div></section>`;
  const lists=dzList('Gaat goed','g',D.G,'Nog niets om te vieren, de data groeit.').replace('<div class="dz-lh"><span>Gaat goed</span>',`<div class="dz-lh link5" data-t="kracht" data-fst="good" role="button" tabindex="0"><span>Gaat goed ${chev5}</span>`)+dzList('Kansen','a',D.A,'Alles loopt. Lekker bezig.').replace('<div class="dz-lh"><span>Kansen</span>',`<div class="dz-lh link5" data-t="kracht" data-fst="bad" role="button" tabindex="0"><span>Kansen ${chev5}</span>`)+dzList('Actiepunten','t',D.T,'Alles bijgewerkt.');
  return`<div class="dz dz6"><div class="dz-hi"><div class="dz-date">${dt[0].toUpperCase()+dt.slice(1)} · week ${wk26} van 26</div><h2>${greet()}</h2></div>${hero}${food}${lists}</div>`};
+/* ===== laag v7: vegen om te wissen, bevestigen, startkeuze ===== */
+S.hid=S.hid||[];
+const bw7=buildW;buildW=function(){const r=bw7.apply(this,arguments);if(!S.hid||!S.hid.length)return r;const h=new Set(S.hid.map(Number));return r.filter(x=>!h.has(+x.date))};
+const bin7='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+const dumb7='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></svg>';
+const run7='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>';
+
+/* de zwarte balk onderin is weg; rust en tijd staan bovenin */
+nb6=function(){const b=document.getElementById('nb6');if(b)b.remove();document.body.classList.remove('act6')};
+
+/* bevestigvenster */
+function ask7(o){const el=document.createElement('div');el.className='ch6 ask7';
+ el.innerHTML=`<div class="ch6-bg"></div><div class="ch6-c" role="dialog" aria-modal="true"><h3>${o.t}</h3>${o.s?`<p>${o.s}</p>`:''}<button class="ch6-ok ${o.danger?'ask7-d':''}" data-a7="1">${o.ok}</button><button class="ask7-no" data-a7="0">${o.no||'Terug'}</button></div>`;
+ document.body.appendChild(el);const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),250)};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-a7]');if(!b&&!e.target.classList.contains('ch6-bg'))return;e.preventDefault();e.stopPropagation();close();if(b&&b.dataset.a7=='1')o.go()})}
+/* melding met herstelknop */
+function snack7(t,undo){document.querySelectorAll('.sn7').forEach(x=>x.remove());const el=document.createElement('div');el.className='sn7';el.innerHTML=`<span>${t}</span><button type="button">Herstel</button>`;document.body.appendChild(el);
+ const tm=setTimeout(()=>el.remove(),5000);el.querySelector('button').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();clearTimeout(tm);el.remove();undo()})}
+
+/* trainingsscherm: annuleren bovenin, sets in een veeg-rij */
+const ah7=actHTML;actHTML=function(){let h=ah7();
+ h=h.replace('<button class="a5-fin" data-fin="1">Afronden</button>','<div class="a5-bt"><button class="a5-cx" data-cx7="1">Annuleren</button><button class="a5-fin" data-fin="1">Afronden</button></div>');
+ h=h.replace(/<button class="a5-cancel"[^>]*>[\s\S]*?<\/button>/,'');
+ h=h.replace(/<div class="s5 (?!hd)[^"]*">[\s\S]*?<\/div>/g,m=>{const k=(m.match(/data-ck="(\d+:\d+)"/)||[])[1];return k?`<div class="sw7"><button class="sw7-del" data-sdel="${k}" aria-label="Set wissen" tabindex="-1">${bin7}</button>${m}</div>`:m});
+ return h};
+
+/* trainingslijst: vegen toont de prullenbak */
+const ll7=logList;logList=function(){return ll7().replace(/<details class="lg-w">([\s\S]*?)<\/details>/g,(all,inner)=>{const m=inner.match(/data-again="(\d+)"/);if(!m)return all;
+ inner=inner.replace('<summary>',`<summary class="sw7"><button class="sw7-del" data-ldel="${m[1]}" aria-label="Training verwijderen" tabindex="-1">${bin7}</button><div class="sw7m">`).replace('</summary>','</div></summary>');
+ return`<details class="lg-w">${inner}</details>`})};
+function delW7(ts){const i=S.NW.findIndex(x=>+new Date(x.date)==ts);if(i>=0){S.NW.splice(i,1);sv('newW')}else{S.hid=[...new Set([...(S.hid||[]),ts])];sv('hid')}rebuild();render();toast('Training verwijderd')}
+
+/* vegen */
+const sw7={sup:0};
+(()=>{const W=76;let g=null,open=null;
+ const setX=(m,x,an)=>{m.style.transition=an?'transform .2s ease':'none';m.style.transform=x?`translateX(${x}px)`:''};
+ const shut=()=>{if(!open)return;const o=open;open=null;setX(o.m,0,1);setTimeout(()=>{if(!open||open.c!==o.c)o.c.classList.remove('on')},200)};
+ const sup=()=>{sw7.sup=1;setTimeout(()=>sw7.sup=0,350)};
+ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.sw7'),onDel=e.target.closest('.sw7-del');
+  if(open&&!(onDel&&open.c===c)&&open.c!==c)shut();
+  if(!c||onDel||(e.pointerType=='mouse'&&e.button!==0))return;const m=c.querySelector(':scope>.s5,:scope>.sw7m');if(!m)return;
+  g={c,m,x0:e.clientX,y0:e.clientY,base:open&&open.c===c?-W:0,lock:0,id:e.pointerId,dx:0}},true);
+ document.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x0,dy=e.clientY-g.y0;
+  if(!g.lock){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){g.lock=1;g.c.classList.add('on');const a=document.activeElement;if(a&&g.c.contains(a))a.blur();try{g.m.setPointerCapture(e.pointerId)}catch(_){}}else return}
+  e.preventDefault();g.dx=dx;let x=g.base+dx;if(x>0)x=0;if(x<-W)x=-W+(x+W)*.35;setX(g.m,x)},{passive:false});
+ document.addEventListener('touchmove',e=>{if(g&&g.lock)e.preventDefault()},{passive:false});
+ document.addEventListener('pointerup',e=>{if(!g||e.pointerId!==g.id)return;const G=g;g=null;
+  if(!G.lock){if(open&&open.c===G.c){shut();sup()}return}
+  sup();const x=G.base+G.dx;if(x<-W*.45){setX(G.m,-W,1);open={c:G.c,m:G.m}}else{if(open&&open.c===G.c)open=null;setX(G.m,0,1);setTimeout(()=>{if(!open||open.c!==G.c)G.c.classList.remove('on')},200)}},true);
+ document.addEventListener('pointercancel',e=>{if(g&&e.pointerId===g.id){if(g.lock){setX(g.m,g.base,1)}g=null}},true);
+ addEventListener('scroll',()=>{if(open&&!g)shut()},{passive:true});
+})();
+
+/* knoppen: annuleren, afronden, set wissen, training wissen, startkeuze */
+function pick7(){const nx=nextCyc(),opts=[...CYC,'Hardlopen'],el=document.createElement('div');el.className='sh7';
+ el.innerHTML=`<div class="sh7-bg" data-go7x="1"></div><div class="sh7-p" role="dialog" aria-modal="true" aria-label="Kies je training"><div class="sh7-g"></div><h3>Wat ga je doen?</h3>
+ ${opts.map(t=>{const l=lastOf(t);return`<button class="sh7-o" data-go7="${esc(t)}"><span class="sh7-i">${t=='Hardlopen'?run7:dumb7}</span><span class="sh7-t"><b>${esc(t)}${t==nx?' <em>Aanbevolen</em>':''}</b><small>${l?'Laatst '+fd(l.date):'Nog niet gelogd'}</small></span>${chev5}</button>`}).join('')}
+ <button class="sh7-o" data-go7=""><span class="sh7-i">+</span><span class="sh7-t"><b>Lege training</b><small>Begin zonder oefeningen</small></span>${chev5}</button>
+ <button class="sh7-x" data-go7x="1">Sluiten</button></div>`;
+ document.body.appendChild(el);
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-go7],[data-go7x]');if(!b)return;e.preventDefault();e.stopPropagation();el.classList.add('out');setTimeout(()=>el.remove(),200);
+  if(b.dataset.go7!=null){S.pv=null;startAct(b.dataset.go7);S.tab='training';render();scrollTo(0,0)}})}
+const dash7=VIEWS.dash;VIEWS.dash=()=>dash7().replace(/<button class="dz-go" data-start="[^"]*" data-t="training">[^<]*<\/button>|<button class="dz-go" data-t="training">Kies een training<\/button>/,'<button class="dz-go" data-pick7="1">Start training</button>');
+
+document.addEventListener('click',e=>{
+ if(sw7.sup){sw7.sup=0;e.preventDefault();e.stopPropagation();return}
+ const c=e.target.closest('[data-cx7],[data-sdel],[data-ldel],[data-fin],[data-pick7]');if(!c)return;const d=c.dataset;
+ const stop=()=>{e.preventDefault();e.stopPropagation()};
+ if(d.pick7!=null){stop();pick7()}
+ else if(d.cx7!=null){stop();ask7({t:'Training annuleren?',s:'Wat je in deze training hebt ingevuld, wordt niet bewaard.',ok:'Ja, annuleren',no:'Verder trainen',danger:1,go:()=>{S.act=null;S.cc=0;S.rest=0;sv('draft');render();toast('Training geannuleerd')}})}
+ else if(d.fin!=null){if(!S.act)return;stop();const all=S.act.ex.flatMap(x=>x.sets),dn=all.filter(s=>s.d).length;
+  ask7({t:'Training afronden?',s:dn?`${dn} van ${all.length} sets afgevinkt.${dn<all.length?' Sets zonder vinkje worden niet bewaard.':''}`:'Je hebt nog niets afgevinkt. Sets met ingevulde reps worden bewaard.',ok:'Afronden',no:'Verder trainen',go:()=>{finish();render()}})}
+ else if(d.sdel!=null){stop();const[i,j]=d.sdel.split(':').map(Number),a=S.act;if(!a||!a.ex[i]||!a.ex[i].sets[j])return;const s=a.ex[i].sets.splice(j,1)[0];saveDraft();render();
+  snack7(`Set ${j+1} gewist`,()=>{if(S.act&&S.act.ex[i]){S.act.ex[i].sets.splice(j,0,s);saveDraft();render()}})}
+ else if(d.ldel!=null){stop();const ts=+d.ldel,w=S.W.find(x=>+x.date==ts);if(!w)return;
+  ask7({t:'Training verwijderen?',s:`${esc(w.title)} van ${fd(w.date)} · ${w.sets.length} sets.<br>Records en planning worden opnieuw berekend.`,ok:'Verwijderen',no:'Toch bewaren',danger:1,go:()=>delW7(ts)})}
+},true);
 const _ff=fromFiles;fromFiles=async function(files){const js=files.filter(f=>/\.json$/i.test(f.name)),ic=files.filter(f=>/\.ics$/i.test(f.name)),rest=files.filter(f=>!/\.(json|ics)$/i.test(f.name));
 for(const f of js){try{const d=JSON.parse(await f.text());apply({prof:d.prof,blk:d.blk,shk:d.shk,newW:d.newW,newB:d.newB,meals:d.meals,fav:d.fav,rate:d.rate,cal:d.cal});['prof','blk','shk','newW','newB','meals','fav','rate','cal'].forEach(sv);rebuild();toast('Back-up hersteld')}catch(e){toast('Back-up kon niet gelezen worden')}}
 for(const f of ic){const r=parseICS(await f.text());S.cal={ev:r.ev,rr:r.rr,at:new Date().toISOString()};sv('cal');S.tab='agenda';rebuild();toast(`${r.ev.length} afspraken geladen`)}
