@@ -86,7 +86,8 @@
       const e = byEx.get(k);
       e.sets.push({ set_index: e.sets.length, set_type: s.type || 'normal',
                     weight_kg: s.w == null || s.w === '' ? null : +s.w, reps: s.r == null || s.r === '' ? null : +s.r,
-                    distance_km: null, duration_seconds: null, rpe: s.rpe == null ? null : +s.rpe });
+                    distance_km: s.km == null ? null : +s.km, duration_seconds: s.sec == null ? null : +s.sec,
+                    rpe: s.rpe == null ? null : +s.rpe });
     });
     const started = toIso(o.date) || new Date().toISOString();
     let ended = o.end ? toIso(o.end) : null;
