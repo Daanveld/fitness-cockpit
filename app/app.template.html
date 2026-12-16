@@ -650,6 +650,28 @@ label.f8-add{display:flex;align-items:center;justify-content:center;cursor:point
 .ad9{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px}
 .sh7 .ad9 button{min-height:40px;padding:0 14px!important;border-radius:20px!important;background:#F4F0E9!important;border:0!important;color:var(--tx)!important;font-weight:600}
 .cal .cell b+b{margin-top:2px}
+/* ===== Laag v10 ===== */
+.mx5{position:relative}
+.mx5 .mx9{position:absolute;top:6px;right:4px}
+.mx5>.sm.mu:first-of-type{padding-right:30px}
+.sh7-t b em,.t5-tx b em{display:none}
+details.tr10{padding-top:4px;padding-bottom:4px}
+details.tr10>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer}
+details.tr10>summary::-webkit-details-marker{display:none}
+details.tr10>summary .t5-tx{flex:1}
+details.tr10>summary .t5-tx b{font-size:18px}
+details.tr10>summary .chev5{transition:transform .18s ease}
+details.tr10[open]>summary .chev5{transform:rotate(90deg)}
+details.tr10[open]>summary{border-bottom:1px solid var(--ln2)}
+.dz10{display:flex;flex-direction:column;gap:2px}
+.dz10-r{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln2)}
+.dz10-r span{font-size:14px;color:var(--mu)}
+.dz10-r b{font-weight:600;text-align:right}.dz10-r b small{font-weight:500;color:var(--mu);font-size:13px;margin-left:4px}
+.dz10-r .chev5{align-self:center;width:16px;height:16px;color:var(--mu);flex:none}
+.dz10-r[data-day9]{cursor:pointer}
+.dz10 .dz-go{margin-top:12px}
+.dz10w .dz-wt{margin:0;padding:0;border:0}
+.mx5.t-good{background:#E4F1E7!important;border:1px solid #B7D8C0!important}.mx5.t-bad{background:#F7E3DE!important;border:1px solid #E8B6AC!important}.mx5.t-good .sm>b{color:#2F7A4B}.mx5.t-bad .sm>b{color:#A8443A}
 </style></head><body>
 <header><div class="hd-l"><div class="brand">Fitness <b>Cockpit</b></div><div id="pt" class="ptitle"></div><h1 id="hi">@@FC1@@</h1><div class="mu sm" id="st" hidden>Gegevens laden…</div></div>
 <div class="hd-r"><span id="sy" class="sync"></span><button class="ic" data-t="coach" aria-label="Coach"></button><button class="ic" data-t="prof" aria-label="Profiel"></button><button id="pick" hidden></button><button id="ref" hidden></button><button id="files" hidden></button><input type="file" id="fi" accept=".csv,.json,.ics" multiple hidden></div></header>
@@ -1657,7 +1679,7 @@ function runEdit9(ts){const w=S.W.find(x=>+x.date==ts);if(!w)return;if(S.act){to
  S.act={title:RUN9,start:w.date.toISOString(),ex:[],note:w.notes.join(' '),run:{km:s.km?String(s.km).replace('.',','):'',min:s.sec?String(Math.round(s.sec/6)/10).replace('.',','):''},edit:ts};saveDraft();S.tab='training';render()}
 
 /* ---- kracht: per spiergroep, gestopte oefeningen apart ---- */
-exGrid=function(){const E=metrics().ex,k=S.met,names=Object.keys(E).filter(n=>E[n].list.length>=3&&n!=RUN9),on=names.filter(n=>!S.ret.includes(n)),off=names.filter(n=>S.ret.includes(n));
+var exGridV9=function(){const E=metrics().ex,k=S.met,names=Object.keys(E).filter(n=>E[n].list.length>=3&&n!=RUN9),on=names.filter(n=>!S.ret.includes(n)),off=names.filter(n=>S.ret.includes(n));
  const since=Date.now()-28*DAY,spw={};S.W.forEach(w=>{if(+w.date>=since&&w.title!=RUN9)w.sets.forEach(s=>{const g=grp(s.ex);spw[g]=(spw[g]||0)+1})});
  const row=(n,stop)=>{const e=E[n],last=e.list[e.list.length-1],st=exStatus(n),o=BADS.includes(st.s)?'bad':GOODS.includes(st.s)?'good':'',v=MET[k].f(last);
   return`<div class="kr9-r ${stop?'off':''}" data-ex="${esc(n)}" role="button" tabindex="0"><div class="kr9-t"><b>${esc(short(n))}</b><span>${o?`<i class="kr9-${o}">${posL(st.l,st.s)}</i> · `:''}laatst ${fd(last.date)}</span></div>${stop?'':`<div class="kr9-v">${fmt(+v||0,k=='sets'?0:1)}<small>${metU(k,e.bw)}</small></div>`}<button class="km9" data-kk9="${esc(n)}" aria-label="Meer opties">${dots9}</button></div>`};
@@ -1725,6 +1747,37 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.id=='tq9'){S.tq9=t.value;const q=t.value.toLowerCase(),names=tplOf9(S.pv),r=document.getElementById('tqr9');if(r)r.innerHTML=libNames().filter(n=>!names.includes(n)&&(!q||n.toLowerCase().includes(q))).slice(0,8).map(n=>`<button class="pk" data-tpadd9="${esc(n)}">+ ${esc(short(n))}</button>`).join('')+(q&&!libNames().some(n=>n.toLowerCase()==q)?`<button class="pk new" data-tpadd9="${esc(t.value)}">+ Maak “${esc(t.value)}” aan</button>`:'')}
  else if(t.id=='rq9'){S.rq9=t.value;const r=document.getElementById('rqr9');if(r)r.innerHTML=rpRes9(+t.dataset.i)}
  else if((t.id=='rkm9'||t.id=='rmn9')&&S.act&&S.act.run){S.act.run[t.id=='rkm9'?'km':'min']=t.value;saveDraft();const p=document.getElementById('rp9');if(p)p.textContent=pace9(S.act.run)}},true);
+/* ===== laag v10: kracht-tegels terug, training met historie, rustiger dashboard ===== */
+/* ---- kracht: de gekleurde tegels, gestopte oefeningen buiten beschouwing ---- */
+const eg10=exGrid;exGrid=function(){const m=metrics;metrics=function(){const r=m.apply(this,arguments),ex={};for(const k in r.ex)if(!S.ret.includes(k)&&k!=RUN9)ex[k]=r.ex[k];return Object.assign({},r,{ex})};
+ let h;try{h=eg10()}finally{metrics=m}
+ const E=metrics().ex,map={};Object.keys(E).forEach(n=>map[esc(n)]=n);
+ h=h.replace(/<div class="card link mx5 ([^"]*)" data-ex="([^"]*)" role="button" tabindex="0">/g,(x,c,en)=>{const s=exStatus(map[en]||en).s,cl=GOODS.includes(s)?'t-good':BADS.includes(s)?'t-bad':'';
+  return`<div class="card link mx5 ${cl}" data-ex="${en}" role="button" tabindex="0"><button class="km9 mx9" data-kk9="${en}" aria-label="Meer opties">${dots9}</button>`});
+ const off=Object.keys(E).filter(n=>S.ret.includes(n)&&E[n].list.length);
+ return h+(off.length?`<details class="card kr9-s" style="margin-top:16px"><summary>Gestopt <span class="mu">(${off.length})</span></summary><p class="sm mu">Deze tellen niet mee in de tegels, signalen en analyses.</p>${off.map(n=>{const l=E[n].list;return`<div class="kr9-r off" data-ex="${esc(n)}" role="button" tabindex="0"><div class="kr9-t"><b>${esc(short(n))}</b><span>laatst ${fd(l[l.length-1].date)}</span></div><button class="km9" data-kk9="${esc(n)}" aria-label="Meer opties">${dots9}</button></div>`}).join('')}</details>`:'')};
+
+/* ---- training: twee uitklapbare blokken ---- */
+const op10=()=>{try{return JSON.parse(localStorage.getItem('fc-op10'))||{}}catch(e){return{}}};
+function hist10(){return[...S.W].reverse().filter(w=>w.sets.length).slice(0,25).map(w=>{const run=w.title==RUN9,s=w.sets[0]||{},pc=run?0:prCount(w);
+ return`<div class="t5-r" data-day9="${dstr(w.date)}" role="button" tabindex="0"><div class="t5-tx"><b>${run?'Run':esc(w.title)}</b><span>${w.date.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} · ${run?(s.km?fmt(s.km)+' km':'')+(s.km&&s.sec?' · ':'')+(s.sec?Math.round(s.sec/60)+' min':''):w.sets.length+' sets'}${pc?` · ${pc} record${pc>1?'s':''}`:''}</span></div>${pc?medal:''}${chev5}</div>`}).join('')||'<p class="mu" style="margin:8px 0">Nog niets gelogd.</p>'}
+function list10(){const o=op10(),lr=lastOf(RUN9),rk=lr&&lr.sets[0]&&lr.sets[0].km,lw=[...S.W].reverse().find(w=>w.sets.length);
+ return`<details class="t5 card tr10" data-op10="t" ${o.t?'open':''}><summary><div class="t5-tx"><b>Trainingen</b><span>${CYC.length} trainingen · hardlopen</span></div>${chev5}</summary>
+ ${CYC.map(t=>{const l=lastOf(t),n=tplOf9(t).length;return`<div class="t5-r" data-pv="${esc(t)}" role="button" tabindex="0"><div class="t5-tx"><b>${esc(t)}</b><span>${n} oefening${n==1?'':'en'}${l?' · laatst '+fd(l.date):''}</span></div>${chev5}</div>`}).join('')}
+ <div class="t5-r" data-start="${RUN9}" role="button" tabindex="0"><div class="t5-tx"><b>Hardlopen</b><span>${lr?'Laatst '+fd(lr.date)+(rk?' · '+fmt(rk)+' km':''):'Afstand en tijd loggen'}</span></div>${chev5}</div>
+ <div class="t5-r" data-start="" role="button" tabindex="0"><div class="t5-tx"><b>Lege training</b><span>Begin zonder oefeningen</span></div>${chev5}</div></details>
+ <details class="t5 card tr10" data-op10="h" ${o.h?'open':''}><summary><div class="t5-tx"><b>Historie</b><span>${lw?'Laatst: '+(lw.title==RUN9?'Run':esc(lw.title))+' · '+fd(lw.date):'Nog niets gelogd'}</span></div>${chev5}</summary>${hist10()}</details>`}
+VIEWS.training=()=>S.act?actHTML():(S.pv!=null&&S.pv!==RUN9?pv9(S.pv):list10());
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.op10)return;const o=op10();o[d.dataset.op10]=d.open;localStorage.setItem('fc-op10',JSON.stringify(o))},true);
+
+/* ---- dashboard: starten, vorige training, gewicht ---- */
+const d10=VIEWS.dash;VIEWS.dash=()=>{let h=d10();const i=h.indexOf('<section class="dz-c dz-hero">');if(i<0)return h;const j=h.indexOf('</section>',i)+10,hero=h.slice(i,j),wi=hero.indexOf('<div class="dz-wt">'),wt=wi>=0?hero.slice(wi,hero.length-10):'';
+ const t0=dstr(new Date()),last=[...S.W].reverse().find(w=>w.sets.length&&w.title!=RUN9),pd=plan().flatMap(w=>w.days).find(x=>x.k==t0),pl=pd&&(pd.t||(pd.run?'Run':''));
+ const dt=w=>dstr(w.date)==t0?'vandaag':w.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'short'});
+ const top=`<section class="dz-c dz10">${last?`<div class="dz10-r" data-day9="${dstr(last.date)}" role="button" tabindex="0"><span>Vorige training</span><b>${esc(last.title)} <small>${dt(last)}</small></b>${chev5}</div>`:''}${pl?`<div class="dz10-r"><span>Vandaag op de planning</span><b>${esc(pl)}</b></div>`:''}<button class="dz-go" data-pick7="1">${S.act?'Verder met training':'Start training'}</button></section>${wt?`<section class="dz-c dz10w">${wt}</section>`:''}`;
+ return(h.slice(0,i)+top+h.slice(j)).replace(/<section class="dz-c dz-l [ga]">[\s\S]*?<\/section>/g,'')};
+const dl10=dashLists;dashLists=function(){const r=dl10();if(r&&r.T)r.T=r.T.filter(x=>!/^Volgende/.test(x.h||''));return r};
+window.addEventListener('click',e=>{const c=e.target.closest('[data-day9]');if(!c)return;e.preventDefault();e.stopPropagation();day9(c.dataset.day9)},true);
 const _ff=fromFiles;fromFiles=async function(files){const js=files.filter(f=>/\.json$/i.test(f.name)),ic=files.filter(f=>/\.ics$/i.test(f.name)),rest=files.filter(f=>!/\.(json|ics)$/i.test(f.name));
 for(const f of js){try{const d=JSON.parse(await f.text());apply({prof:d.prof,blk:d.blk,shk:d.shk,newW:d.newW,newB:d.newB,meals:d.meals,fav:d.fav,rate:d.rate,cal:d.cal});['prof','blk','shk','newW','newB','meals','fav','rate','cal'].forEach(sv);rebuild();toast('Back-up hersteld')}catch(e){toast('Back-up kon niet gelezen worden')}}
 for(const f of ic){const r=parseICS(await f.text());S.cal={ev:r.ev,rr:r.rr,at:new Date().toISOString()};sv('cal');S.tab='agenda';rebuild();toast(`${r.ev.length} afspraken geladen`)}
