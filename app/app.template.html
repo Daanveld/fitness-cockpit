@@ -672,6 +672,31 @@ details.tr10[open]>summary{border-bottom:1px solid var(--ln2)}
 .dz10 .dz-go{margin-top:12px}
 .dz10w .dz-wt{margin:0;padding:0;border:0}
 .mx5.t-good{background:#E4F1E7!important;border:1px solid #B7D8C0!important}.mx5.t-bad{background:#F7E3DE!important;border:1px solid #E8B6AC!important}.mx5.t-good .sm>b{color:#2F7A4B}.mx5.t-bad .sm>b{color:#A8443A}
+/* ===== Laag v11 ===== */
+.dz10,.dz10w,.dz11{display:flex;flex-direction:column;padding:18px 16px}
+.dz10>.dz-lab,.dz10w>.dz-lab,.dz11>.dz-lab{margin-bottom:6px}
+.dz10 .dz10-r{padding:10px 0}
+.dz10 .dz10-r:last-of-type{border-bottom:0}
+.dz10 .dz-go{margin-top:auto;width:100%}
+.dz10 .dz10-r+.dz-go,.dz10 .dz-lab+.dz-go{margin-top:12px}
+@media(min-width:861px){.dz10 .dz10-r:last-of-type{margin-bottom:14px}}
+.dz10w .dz-wt{flex:1;align-items:center;min-height:0}
+.dz11{cursor:pointer}
+.dz11-big{font-size:30px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.15}
+.dz11-big small{font-size:14px;font-weight:500;color:var(--mu);letter-spacing:0}
+.dz11-bar{height:8px;border-radius:4px;background:#EFEAE1;margin:12px 0 6px;overflow:hidden}
+.dz11-bar i{display:block;height:100%;border-radius:4px;background:var(--a)}
+.dz11-m{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mu);margin-top:6px}
+.dz11-s{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:auto;padding-top:12px;font-size:13.5px;color:var(--mu)}
+.dz11-s b{font-size:14px;color:var(--tx)}.dz11-s.ok b{color:var(--g)}.dz11-s.lo b{color:var(--a2)}
+.dz11-e{margin:4px 0 0;color:var(--mu);font-size:14px}
+@media(min-width:861px){.dz10,.dz10w,.dz11{min-height:200px}}
+details.tr10>summary{padding:6px 16px}
+details.tr10{padding:0}
+details.tr10[open]{padding-bottom:6px}
+details.tr10[open]>summary{border-bottom:1px solid var(--ln2);margin-bottom:2px}
+details.tr10+details.tr10{margin-top:0}
+@media(min-width:861px){header,.n1,.n2{padding-left:max(24px,calc((100% - 1280px)/2 + 24px))!important;padding-right:max(24px,calc((100% - 1280px)/2 + 24px))!important}.dz{max-width:none!important;margin:0!important}}
 </style></head><body>
 <header><div class="hd-l"><div class="brand">Fitness <b>Cockpit</b></div><div id="pt" class="ptitle"></div><h1 id="hi">@@FC1@@</h1><div class="mu sm" id="st" hidden>Gegevens laden…</div></div>
 <div class="hd-r"><span id="sy" class="sync"></span><button class="ic" data-t="coach" aria-label="Coach"></button><button class="ic" data-t="prof" aria-label="Profiel"></button><button id="pick" hidden></button><button id="ref" hidden></button><button id="files" hidden></button><input type="file" id="fi" accept=".csv,.json,.ics" multiple hidden></div></header>
@@ -1778,6 +1803,26 @@ const d10=VIEWS.dash;VIEWS.dash=()=>{let h=d10();const i=h.indexOf('<section cla
  return(h.slice(0,i)+top+h.slice(j)).replace(/<section class="dz-c dz-l [ga]">[\s\S]*?<\/section>/g,'')};
 const dl10=dashLists;dashLists=function(){const r=dl10();if(r&&r.T)r.T=r.T.filter(x=>!/^Volgende/.test(x.h||''));return r};
 window.addEventListener('click',e=>{const c=e.target.closest('[data-day9]');if(!c)return;e.preventDefault();e.stopPropagation();day9(c.dataset.day9)},true);
+/* ===== laag v11: doel op het dashboard, nette uitlijning ===== */
+const GL11={bulk:'Aankomen',cut:'Afvallen',main:'Gewicht houden',str:'Sterker worden'};
+function goal11(){const P=S.P,B=bodyM(),g=P.goal||'bulk',st=new Date(+S.start||S.start||Date.now()),ws=S.B;
+ if(!B||!ws.length)return`<section class="dz-c dz11" data-t="lichaam" role="button" tabindex="0"><div class="dz-lab">Doel · ${GL11[g]||'Doel'}</div><p class="dz11-e">Weeg je een paar keer, dan zie je hier hoe het gaat.</p></section>`;
+ const near=ws.filter(b=>Math.abs(b.date-st)<=4*DAY),bef=ws.filter(b=>b.date<st).pop(),aft=ws.find(b=>b.date>=st),w0=near.length?sum(near.map(b=>b.w))/near.length:bef?bef.w:aft?aft.w:ws[0].w,now=B.now,d=now-w0,tw=+P.tw||0,gr=P.gr!=null?+P.gr:.2,sl=B.sl;
+ const sign=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',');
+ let pct=null;if(tw&&Math.abs(tw-w0)>.1)pct=Math.max(0,Math.min(100,(now-w0)/(tw-w0)*100));
+ let s='',c='';if(sl!=null){const r=g=='cut'?-sl:sl,t=g=='cut'?Math.abs(gr)||.4:gr;
+  if(g=='main'){s=Math.abs(sl)<.15?'Stabiel':'Beweegt '+sign(sl)+' kg per week';c=Math.abs(sl)<.15?'ok':''}
+  else if(r>=t*.5&&r<=t*1.75){s='Op schema';c='ok'}else if(r<t*.5){s=g=='cut'?'Mag iets sneller':'Mag iets sneller';c='lo'}else{s='Rustiger aan mag';c='lo'}}
+ return`<section class="dz-c dz11" data-t="lichaam" role="button" tabindex="0"><div class="dz-lab">Doel · ${GL11[g]||'Doel'}</div>
+ <div class="dz11-big">${sign(d)}<small> kg sinds ${st.toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}</small></div>
+ ${pct!=null?`<div class="dz11-bar"><i style="width:${fmt(pct,0).replace(',','.')}%"></i></div><div class="dz11-m"><span>${fmt(now,1)} kg nu</span><span>doel ${fmt(tw,1)} kg</span></div>`:`<div class="dz11-m"><span>${fmt(now,1)} kg nu</span><span>start ${fmt(w0,1)} kg</span></div>`}
+ ${s?`<div class="dz11-s ${c}"><b>${s}</b><span>${sign(sl)} kg per week${g!='main'?' · plan '+(g=='cut'?'−':'+')+fmt(Math.abs(gr),1):''}</span></div>`:'<div class="dz11-s"><span>Nog te weinig wegingen voor een tempo.</span></div>'}</section>`}
+const d11=VIEWS.dash;VIEWS.dash=()=>{let h=d11().replace(/ · week \d+ van 26/,'');
+ h=h.replace('<section class="dz-c dz10">','<section class="dz-c dz10"><div class="dz-lab">Training</div>');
+ const i=h.indexOf('<section class="dz-c dz10w">');
+ if(i>=0){const j=h.indexOf('</section>',i)+10;h=h.slice(0,i)+h.slice(i,j).replace('<section class="dz-c dz10w">','<section class="dz-c dz10w"><div class="dz-lab">Gewicht</div>')+goal11()+h.slice(j)}
+ else h=h.replace(/(<section class="dz-c dz10">[\s\S]*?<\/section>)/,'$1'+goal11());
+ return h};
 const _ff=fromFiles;fromFiles=async function(files){const js=files.filter(f=>/\.json$/i.test(f.name)),ic=files.filter(f=>/\.ics$/i.test(f.name)),rest=files.filter(f=>!/\.(json|ics)$/i.test(f.name));
 for(const f of js){try{const d=JSON.parse(await f.text());apply({prof:d.prof,blk:d.blk,shk:d.shk,newW:d.newW,newB:d.newB,meals:d.meals,fav:d.fav,rate:d.rate,cal:d.cal});['prof','blk','shk','newW','newB','meals','fav','rate','cal'].forEach(sv);rebuild();toast('Back-up hersteld')}catch(e){toast('Back-up kon niet gelezen worden')}}
 for(const f of ic){const r=parseICS(await f.text());S.cal={ev:r.ev,rr:r.rr,at:new Date().toISOString()};sv('cal');S.tab='agenda';rebuild();toast(`${r.ev.length} afspraken geladen`)}
