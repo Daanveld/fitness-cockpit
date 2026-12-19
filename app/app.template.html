@@ -697,6 +697,45 @@ details.tr10[open]{padding-bottom:6px}
 details.tr10[open]>summary{border-bottom:1px solid var(--ln2);margin-bottom:2px}
 details.tr10+details.tr10{margin-top:0}
 @media(min-width:861px){header,.n1,.n2{padding-left:max(24px,calc((100% - 1280px)/2 + 24px))!important;padding-right:max(24px,calc((100% - 1280px)/2 + 24px))!important}.dz{max-width:none!important;margin:0!important}}
+
+/* laag v12 */
+#main.nf12>*{animation:none!important}
+.wc12-seg{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:rgba(20,22,24,.06);margin:2px 0 14px}
+.wc12-seg button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font:inherit;font-size:13px;font-weight:600;color:rgba(20,22,24,.6);cursor:pointer;min-height:34px}
+.wc12-seg button.on{background:#fff;color:#141618;box-shadow:0 1px 3px rgba(20,22,24,.12)}
+.wc12-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.wc12-h b{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#141618}
+.wc12-h b small{font-size:15px;font-weight:600;color:rgba(20,22,24,.55)}
+.wc12-h span{font-size:14px;color:rgba(20,22,24,.6)}
+.wc12-h em{font-style:normal;font-weight:700;color:#B58E34}
+.wc12-box{position:relative}
+.wc12-s{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.wc12-s text{font-size:12px;fill:rgba(20,22,24,.5)}
+.wc12-g{stroke:rgba(20,22,24,.08);stroke-width:1}
+.wc12-a{fill:rgba(181,142,52,.12)}
+.wc12-l{fill:none;stroke:#B58E34;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.wc12-d{fill:#141618;opacity:.38}
+.wc12-c{stroke:rgba(20,22,24,.35);stroke-width:1;stroke-dasharray:3 3}
+.wc12-p{fill:#fff;stroke:#141618;stroke-width:2.5}
+.wc12-tip{position:absolute;top:0;pointer-events:none;background:#141618;color:#fff;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;display:flex;flex-direction:column;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(0,0,0,.4)}
+.wc12-tip[hidden]{display:none}
+.wc12-tip b{font-size:14px}
+.wc12-tip span{opacity:.75}
+.wc12-k{display:flex;gap:16px;margin-top:8px;font-size:12px;color:rgba(20,22,24,.55)}
+.wc12-k i{display:inline-block;vertical-align:middle;margin-right:6px}
+.wc12-k i.d{width:7px;height:7px;border-radius:50%;background:#141618;opacity:.38}
+.wc12-k i.l{width:16px;height:3px;border-radius:2px;background:#B58E34}
+.wc12-e{padding:30px 0;text-align:center}
+.ex5-n{cursor:pointer}
+.sh12 .exh12 .card{box-shadow:none;margin-bottom:12px!important}
+.sh12 .exh12 .kr9-d button,.sh12 .exh12 [data-ret9],.sh12 .exh12 [data-unret9]{display:none}
+.exh12{display:flex;flex-direction:column}
+.exh12>*{order:4}.exh12>:first-child{order:0}.exh12>.card:has(table){order:1}.exh12>.grid{order:2}.exh12>.card:has(svg){order:3}
+.exh12>:nth-child(n+5){display:none!important}
+.exh12>.grid{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.exh12 .kpi{padding:10px 12px!important;margin:0!important}
+.exh12 .kpi .v{font-size:22px!important}
+.exh12 table{width:100%}
 </style></head><body>
 <header><div class="hd-l"><div class="brand">Fitness <b>Cockpit</b></div><div id="pt" class="ptitle"></div><h1 id="hi">@@FC1@@</h1><div class="mu sm" id="st" hidden>Gegevens laden…</div></div>
 <div class="hd-r"><span id="sy" class="sync"></span><button class="ic" data-t="coach" aria-label="Coach"></button><button class="ic" data-t="prof" aria-label="Profiel"></button><button id="pick" hidden></button><button id="ref" hidden></button><button id="files" hidden></button><input type="file" id="fi" accept=".csv,.json,.ics" multiple hidden></div></header>
@@ -1823,6 +1862,58 @@ const d11=VIEWS.dash;VIEWS.dash=()=>{let h=d11().replace(/ · week \d+ van 26/,'
  if(i>=0){const j=h.indexOf('</section>',i)+10;h=h.slice(0,i)+h.slice(i,j).replace('<section class="dz-c dz10w">','<section class="dz-c dz10w"><div class="dz-lab">Gewicht</div>')+goal11()+h.slice(j)}
  else h=h.replace(/(<section class="dz-c dz10">[\s\S]*?<\/section>)/,'$1'+goal11());
  return h};
+/* ===== laag v12: rustig scherm, tab Gewicht, grafiek, historie per oefening, begroeting ===== */
+{const g=NAV.find(x=>x[0]=='lichaam');if(g)g[1]='Gewicht'}
+const hi12=s=>{const h=new Date().getHours();return s.replace(/^Hey\s*/,h<12?'Mogge ':h<18?'Goeiemiddag, ':'Goedenavond, ')};
+let k12=null;const r12=render;render=function(){const m=$('#main'),k=[S.tab,S.open?S.ex:'',S.act?1:0,S.pv==null?'':S.pv,S.wo||''].join('|');
+ if(m)m.classList.toggle('nf12',k===k12);k12=k;const x=r12.apply(this,arguments);
+ const hi=$('#hi');if(hi)hi.textContent=hi12(greet());return x};
+const dh12=VIEWS.dash;VIEWS.dash=()=>dh12().replace(/(<h[12][^>]*>)Hey\s*/,(m,a)=>a+hi12('Hey '));
+/* gewicht: laatste weging + interactieve grafiek */
+const f12=v=>(+v).toFixed(1).replace('.',',');let W12=700,wc12f=0,wr12=localStorage.getItem('fc-wr12')||'m',wp12=[];
+const WR12=[['w','Week',7],['m','Maand',31],['j','Jaar',366],['a','Alles',0]];
+const lc12=lineChart;lineChart=function(Sr,o){if(wc12f&&o&&o.u==' kg'&&o.h==280)return'@@WC12@@';return lc12.apply(this,arguments)};
+const lw12=VIEWS.lichaam;VIEWS.lichaam=()=>{wc12f=1;let h;try{h=lw12()}finally{wc12f=0}
+ h=h.replace(/<p class="sm mu">Renpho[^<]*<\/p>/,'');const B=bodyM();
+ if(B){const L=S.B[S.B.length-1];h=h.replace(kpi('Nu (7-daags gem.)',fmt(B.now),'kg',`laatste weging ${fd(B.last)}`),kpi('Laatst gewogen',f12(L.w),'kg',fd(L.date)+' · gem. 7 dagen '+f12(B.now)))}
+ return h.replace('@@WC12@@','<div id="wc12">'+wch12()+'</div>')};
+function wch12(){const B=bodyM(),all=S.B;if(!B||!all.length)return'<p class="mu">Nog geen wegingen.</p>';
+ const r=WR12.find(x=>x[0]==wr12)||WR12[1],end=+all[all.length-1].date,t0=r[2]?end-r[2]*DAY:+all[0].date;
+ const P=all.filter(b=>+b.date>=t0),R=B.roll.filter(p=>+p.x>=t0);
+ const seg=`<div class="wc12-seg" role="tablist">${WR12.map(x=>`<button type="button" data-wr12="${x[0]}" class="${x[0]==r[0]?'on':''}" role="tab" aria-selected="${x[0]==r[0]}">${x[1]}</button>`).join('')}</div>`;
+ if(!P.length)return seg+'<p class="mu wc12-e">Geen wegingen in deze periode.</p>';
+ const sg=v=>Math.abs(v)<.05?'0,0':(v>=0?'+':'−')+f12(Math.abs(v)),per={w:'deze week',m:'deze maand',j:'dit jaar',a:'in totaal'}[r[0]];
+ const dv=R.length>1?R[R.length-1].y-R[0].y:null;
+ const mw=($('#main')||{}).clientWidth||700,W=W12=Math.round(Math.min(1100,Math.max(300,mw-48))),H=W<520?220:260,pl=40,pr=14,pt=14,pb=28;let x0=t0,x1=end;if(x1-x0<DAY){x0-=DAY;x1+=DAY}
+ const ys=[...P.map(b=>b.w),...R.map(p=>p.y)];let y0=Math.min(...ys),y1=Math.max(...ys);
+ const st=[.1,.2,.5,1,2,5,10].find(s=>(y1-y0+.4)/s<=4)||10;y0=Math.floor((y0-.15)/st)*st;y1=Math.ceil((y1+.15)/st)*st;if(y1-y0<st*2)y1=y0+st*2;
+ const X=t=>pl+(t-x0)/(x1-x0)*(W-pl-pr),Y=v=>pt+(y1-v)/(y1-y0)*(H-pt-pb);
+ let g='';for(let v=y0;v<=y1+1e-9;v+=st)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="wc12-g"/><text x="${pl-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${fmt(v,st<1?1:0)}</text>`;
+ const lf=r[0]=='w'?{weekday:'short',day:'numeric'}:r[0]=='m'?{day:'numeric',month:'short'}:{month:'short',year:'2-digit'};
+ for(let i=0;i<4;i++){const t=x0+(x1-x0)*i/3;g+=`<text x="${X(t).toFixed(1)}" y="${H-8}" text-anchor="${i==0?'start':i==3?'end':'middle'}">${new Date(t).toLocaleDateString('nl-NL',lf)}</text>`}
+ const ln=R.map(p=>X(+p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ');
+ const ar=R.length>1?`<polygon class="wc12-a" points="${X(+R[0].x).toFixed(1)},${H-pb} ${ln} ${X(+R[R.length-1].x).toFixed(1)},${H-pb}"/>`:'';
+ const dots=P.map(b=>`<circle cx="${X(+b.date).toFixed(1)}" cy="${Y(b.w).toFixed(1)}" r="${P.length>60?2.2:3.2}" class="wc12-d"/>`).join('');
+ wp12=P.map(b=>{const a=B.roll.find(p=>+p.x==+b.date);return{x:X(+b.date),y:Y(b.w),w:b.w,d:b.date,a:a?a.y:null}});
+ const L=P[P.length-1];
+ return seg+`<div class="wc12-h"><b>${f12(L.w)}<small> kg</small></b><span>${dv==null?'laatste weging '+fd(L.date):`<em class="${dv>=0?'up':'dn'}">${sg(dv)} kg</em> ${per}`}</span></div>
+ <div class="wc12-box"><svg viewBox="0 0 ${W} ${H}" class="wc12-s" role="img" aria-label="Gewichtsverloop">${g}${ar}${R.length>1?`<polyline points="${ln}" class="wc12-l"/>`:''}${dots}<line class="wc12-c" x1="0" x2="0" y1="${pt}" y2="${H-pb}" style="display:none"/><circle class="wc12-p" r="5.5" style="display:none"/></svg><div class="wc12-tip" hidden></div></div>
+ <div class="wc12-k"><span><i class="d"></i>weging</span><span><i class="l"></i>gemiddelde 7 dagen</span></div>`}
+function wtip12(e){const s=e.target.closest&&e.target.closest('.wc12-s');if(!s||!wp12.length)return;const b=s.getBoundingClientRect(),vx=(e.clientX-b.left)/b.width*W12;
+ let p=wp12[0];for(const q of wp12)if(Math.abs(q.x-vx)<Math.abs(p.x-vx))p=q;
+ const c=s.querySelector('.wc12-c'),o=s.querySelector('.wc12-p'),t=s.parentNode.querySelector('.wc12-tip');
+ c.setAttribute('x1',p.x);c.setAttribute('x2',p.x);c.style.display='';o.setAttribute('cx',p.x);o.setAttribute('cy',p.y);o.style.display='';
+ t.innerHTML=`<b>${f12(p.w)} kg</b><span>${p.d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</span>${p.a!=null?`<span>gem. ${f12(p.a)} kg</span>`:''}`;
+ t.hidden=false;const fx=p.x/W12;t.style.left=(fx*100)+'%';t.style.transform=`translateX(${fx<.2?'0':fx>.8?'-100%':'-50%'})`}
+window.addEventListener('pointermove',wtip12,{passive:true});window.addEventListener('pointerdown',wtip12,{passive:true});
+window.addEventListener('pointerout',e=>{if(e.pointerType!='mouse')return;const s=e.target.closest&&e.target.closest('.wc12-s');if(!s||s.contains(e.relatedTarget))return;
+ s.querySelector('.wc12-c').style.display='none';s.querySelector('.wc12-p').style.display='none';s.parentNode.querySelector('.wc12-tip').hidden=true});
+/* historie van een oefening tijdens de training */
+function exh12(n){const so=S.open,se=S.ex,st=S.tab;let h;S.open=1;S.ex=n;S.tab='kracht';try{h=VIEWS.kracht()}finally{S.open=so;S.ex=se;S.tab=st}
+ h=h.replace(/<p><a href="#" data-back="1">[^<]*<\/a><\/p>/,'');sheet8(`<div class="exh12">${h}</div>`,'sh12')}
+window.addEventListener('click',e=>{const w=e.target.closest('[data-wr12]');if(w){e.preventDefault();e.stopPropagation();wr12=w.dataset.wr12;localStorage.setItem('fc-wr12',wr12);const b=$('#wc12');if(b)b.innerHTML=wch12();return}
+ const t=e.target.closest('.ex5-n');if(!t||!S.act||e.defaultPrevented)return;const sc=t.closest('[data-exi]'),x=sc&&S.act.ex&&S.act.ex[+sc.dataset.exi];if(!x||x.n==RUN9)return;
+ e.preventDefault();e.stopPropagation();exh12(x.n)},true);
 const _ff=fromFiles;fromFiles=async function(files){const js=files.filter(f=>/\.json$/i.test(f.name)),ic=files.filter(f=>/\.ics$/i.test(f.name)),rest=files.filter(f=>!/\.(json|ics)$/i.test(f.name));
 for(const f of js){try{const d=JSON.parse(await f.text());apply({prof:d.prof,blk:d.blk,shk:d.shk,newW:d.newW,newB:d.newB,meals:d.meals,fav:d.fav,rate:d.rate,cal:d.cal});['prof','blk','shk','newW','newB','meals','fav','rate','cal'].forEach(sv);rebuild();toast('Back-up hersteld')}catch(e){toast('Back-up kon niet gelezen worden')}}
 for(const f of ic){const r=parseICS(await f.text());S.cal={ev:r.ev,rr:r.rr,at:new Date().toISOString()};sv('cal');S.tab='agenda';rebuild();toast(`${r.ev.length} afspraken geladen`)}
