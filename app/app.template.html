@@ -757,7 +757,7 @@ details.tr10+details.tr10{margin-top:0}
 <header><div class="hd-l"><div class="brand">Fitness <b>Cockpit</b></div><div id="pt" class="ptitle"></div><h1 id="hi">@@FC1@@</h1><div class="mu sm" id="st" hidden>Gegevens laden…</div></div>
 <div class="hd-r"><span id="sy" class="sync"></span><button class="ic" data-t="coach" aria-label="Coach"></button><button class="ic" data-t="prof" aria-label="Profiel"></button><button id="pick" hidden></button><button id="ref" hidden></button><button id="files" hidden></button><input type="file" id="fi" accept=".csv,.json,.ics" multiple hidden></div></header>
 <nav id="nav"></nav><main id="main"></main>
-<!--FC:PACK:a37a443bf1f3e8f66cc301168558df171b12d1dafbd3eaed18fa39da5cc0083b--><!--FC:BOOT--><script>
+<!--FC:PACK:c672e2b425bd8175fcdd44f4dd987475d5ce3a72584257b6dfd0700fd38c794e--><!--FC:BOOT--><script>
 const DEF=window.__FC_DEF;
 const $=s=>document.querySelector(s),MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const fmt=(n,d=1)=>n.toLocaleString('nl-NL',{maximumFractionDigits:d,minimumFractionDigits:0});
@@ -1942,7 +1942,7 @@ const ah13=actHTML;actHTML=function(){const h=ah13.apply(this,arguments),a=S.act
  const n=a.ex.reduce((s,e)=>s+e.sets.length,0),d=a.ex.reduce((s,e)=>s+e.sets.filter(x=>x.d).length,0);
  return h+`<div class="fin13"><span>${d} van ${n} sets afgevinkt</span><button class="a5-fin" data-fin="1">Training afronden</button></div>`};
 /* maandverslag */
-const MN13=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],DG13=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','@@FC144@@'];
+const MN13=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],DG13=[0,1,2,3,4,5,6].map(i=>new Date(2024,0,7+i).toLocaleDateString('nl-NL',{weekday:'long'}));
 const e13=s=>(+s.w||0)*(1+Math.min(+s.r||0,30)/30),k13=v=>(+v).toFixed(1).replace('.',','),en13=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' en '+l[l.length-1];
 function mr13(y,m){const a=new Date(y,m,1),b=new Date(y,m+1,1),pa=new Date(y,m-1,1),nm=MN13[m],P=[],now=Date.now();
  const W=S.W.filter(w=>w.date>=a&&w.date<b),K=W.filter(w=>w.title!=RUN9&&w.sets.length),R=W.filter(w=>w.title==RUN9),PK=S.W.filter(w=>w.date>=pa&&w.date<a&&w.title!=RUN9&&w.sets.length);
@@ -2000,7 +2000,7 @@ if(rest.length)return _ff(rest)};
 document.addEventListener('change',e=>{if(e.target.id=='icsf')fromFiles([...e.target.files])});
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='bn')S.bn=t.value;else if(t.dataset.bk!==undefined&&S.bp)S.bp[+t.dataset.bk].k=+t.value||0;else if(t.dataset.bq!==undefined&&S.bp)S.bp[+t.dataset.bq].p=+t.value||0});
 document.addEventListener('click',async e=>{const c=e.target.closest('[data-aitip],[data-sadd],[data-fadd2],[data-fdel],[data-fedit],[data-bparse],[data-bsave],[data-bdel],[data-twsave],[data-dl]');if(!c)return;e.preventDefault();const d=c.dataset;let re=1;const find=n=>[...S.fav,...freqList()].find(x=>x.n==n);
-if(d.aitip){c.textContent='Claude denkt na…';try{const r=await S.sample(coachCtx()+`@@FC145@@"${d.aitip}". Alleen de tip.`,{cache:false});S.tip[d.aitip]={t:r.text,d:dstr(new Date())}}catch(x){toast('Geen tip gekregen')}}
+if(d.aitip){c.textContent='Claude denkt na…';try{const r=await S.sample(coachCtx()+`@@FC144@@"${d.aitip}". Alleen de tip.`,{cache:false});S.tip[d.aitip]={t:r.text,d:dstr(new Date())}}catch(x){toast('Geen tip gekregen')}}
 else if(d.sadd||d.fadd2){const n=d.sadd||d.fadd2,f=find(n);if(f){addMeal(f.n,f.k,f.p);toast('+ '+short(f.n))}}
 else if(d.fdel!==undefined){S.fav.splice(+d.fdel,1);sv('fav')}
 else if(d.fedit!==undefined){const f=S.fav[+d.fedit];S.bn=f.n;S.bp=f.items?f.items.map(x=>({...x})):[{n:f.n,k:f.k,p:f.p}];S.bedit=f.n}
