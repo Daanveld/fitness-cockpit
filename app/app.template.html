@@ -736,11 +736,28 @@ details.tr10+details.tr10{margin-top:0}
 .exh12 .kpi{padding:10px 12px!important;margin:0!important}
 .exh12 .kpi .v{font-size:22px!important}
 .exh12 table{width:100%}
+
+/* laag v13 */
+[data-t="coach"]{display:none!important}
+.fin13{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 8px;padding:16px;border-radius:18px;background:#fff}
+.fin13 span{font-size:14px;color:rgba(20,22,24,.6)}
+.fin13 .a5-fin{min-height:46px;padding:0 20px;white-space:nowrap;flex-shrink:0}
+.dz13{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.dz13 b{font-size:17px}.dz13 span{font-size:14px;color:#B58E34;font-weight:600}
+.mr13-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mr13-nav h3{margin:0;font-size:19px}
+.mr13-nav button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(20,22,24,.06);font-size:22px;line-height:1;cursor:pointer;color:#141618}
+.mr13-nav button:disabled{opacity:.3;cursor:default}
+.mr13 p{font-size:15px;line-height:1.55;margin:0 0 12px;color:#141618}
+.mr13 p:last-of-type{font-weight:600}
+.mr13-bt{display:flex;gap:8px;margin-top:16px}
+.mr13-b{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;border:1px solid rgba(20,22,24,.12);background:#fff;color:#141618;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.mr13-b.pr{background:#B58E34;border-color:#B58E34;color:#141618}
 </style></head><body>
 <header><div class="hd-l"><div class="brand">Fitness <b>Cockpit</b></div><div id="pt" class="ptitle"></div><h1 id="hi">@@FC1@@</h1><div class="mu sm" id="st" hidden>Gegevens laden…</div></div>
 <div class="hd-r"><span id="sy" class="sync"></span><button class="ic" data-t="coach" aria-label="Coach"></button><button class="ic" data-t="prof" aria-label="Profiel"></button><button id="pick" hidden></button><button id="ref" hidden></button><button id="files" hidden></button><input type="file" id="fi" accept=".csv,.json,.ics" multiple hidden></div></header>
 <nav id="nav"></nav><main id="main"></main>
-<!--FC:PACK:c672e2b425bd8175fcdd44f4dd987475d5ce3a72584257b6dfd0700fd38c794e--><!--FC:BOOT--><script>
+<!--FC:PACK:a37a443bf1f3e8f66cc301168558df171b12d1dafbd3eaed18fa39da5cc0083b--><!--FC:BOOT--><script>
 const DEF=window.__FC_DEF;
 const $=s=>document.querySelector(s),MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const fmt=(n,d=1)=>n.toLocaleString('nl-NL',{maximumFractionDigits:d,minimumFractionDigits:0});
@@ -1275,7 +1292,7 @@ VIEWS.training=()=>S.act?actHTML():tipHTML(tipG('training'))+(S.pv!=null?pvHTML(
 document.addEventListener('click',e=>{const c=e.target.closest('[data-pv],[data-pvback],[data-wopen]');if(!c)return;e.preventDefault();e.stopPropagation();const d=c.dataset;
  if(d.pv!=null){S.pv=d.pv;S.tab='training';S.open=0}else if(d.pvback!=null){S.pv=null}else if(d.wopen!=null){S.tab='log';S.wo=+d.wopen}render();scrollTo(0,0)},true);
 document.addEventListener('click',e=>{if(e.target.closest('[data-start]'))S.pv=null},true);
-document.addEventListener('keydown',e=>{const t=e.target;if(e.key=='Enter'&&t.classList&&t.classList.contains('si')){e.preventDefault();const all=[...document.querySelectorAll('#main .si')],i=all.indexOf(t);if(all[i+1])all[i+1].focus();else t.blur()}});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key=='Enter'&&t.classList&&t.classList.contains('si')){e.preventDefault();const all=[...document.querySelectorAll('#main .si')],i=all.indexOf(t);if(all[i+1])all[i+1].focus({preventScroll:true});else t.blur()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id=='wdt'&&S.act){const d=new Date(t.value);if(!isNaN(d)){S.act.start=d.toISOString();saveDraft();toast('Datum aangepast')}}});
 
 /* --- afronden: records melden, met terugwerkende kracht een logische eindtijd --- */
@@ -1914,6 +1931,67 @@ function exh12(n){const so=S.open,se=S.ex,st=S.tab;let h;S.open=1;S.ex=n;S.tab='
 window.addEventListener('click',e=>{const w=e.target.closest('[data-wr12]');if(w){e.preventDefault();e.stopPropagation();wr12=w.dataset.wr12;localStorage.setItem('fc-wr12',wr12);const b=$('#wc12');if(b)b.innerHTML=wch12();return}
  const t=e.target.closest('.ex5-n');if(!t||!S.act||e.defaultPrevented)return;const sc=t.closest('[data-exi]'),x=sc&&S.act.ex&&S.act.ex[+sc.dataset.exi];if(!x||x.n==RUN9)return;
  e.preventDefault();e.stopPropagation();exh12(x.n)},true);
+/* ===== laag v13: geen coach, beeld blijft staan, afronden onderaan, maandverslag ===== */
+{const i=NAV.findIndex(x=>x[0]=='coach');if(i>=0)NAV.splice(i,1)}RD9.coach='dash';RD9.insights='dash';
+/* training: scrollpositie vasthouden, jij scrollt zelf */
+let u13=0;['touchstart','wheel'].forEach(t=>addEventListener(t,()=>{u13=1},{passive:true,capture:true}));
+const r13=render;render=function(){const keep=!!(S.act&&S.tab=='training'&&document.querySelector('#main .ex5')),y=scrollY,x=r13.apply(this,arguments);
+ if(keep&&S.act&&S.tab=='training'){u13=0;const fix=()=>{if(!u13&&Math.abs(scrollY-y)>1)scrollTo(0,y)};fix();requestAnimationFrame(fix);setTimeout(fix,120);setTimeout(fix,400)}return x};
+/* afronden ook onderaan */
+const ah13=actHTML;actHTML=function(){const h=ah13.apply(this,arguments),a=S.act;if(!a||a.run||!a.ex||!a.ex.length)return h;
+ const n=a.ex.reduce((s,e)=>s+e.sets.length,0),d=a.ex.reduce((s,e)=>s+e.sets.filter(x=>x.d).length,0);
+ return h+`<div class="fin13"><span>${d} van ${n} sets afgevinkt</span><button class="a5-fin" data-fin="1">Training afronden</button></div>`};
+/* maandverslag */
+const MN13=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],DG13=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','@@FC144@@'];
+const e13=s=>(+s.w||0)*(1+Math.min(+s.r||0,30)/30),k13=v=>(+v).toFixed(1).replace('.',','),en13=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' en '+l[l.length-1];
+function mr13(y,m){const a=new Date(y,m,1),b=new Date(y,m+1,1),pa=new Date(y,m-1,1),nm=MN13[m],P=[],now=Date.now();
+ const W=S.W.filter(w=>w.date>=a&&w.date<b),K=W.filter(w=>w.title!=RUN9&&w.sets.length),R=W.filter(w=>w.title==RUN9),PK=S.W.filter(w=>w.date>=pa&&w.date<a&&w.title!=RUN9&&w.sets.length);
+ const BW=S.B.filter(x=>x.date>=a&&x.date<b),ml=new Set(S.meals.filter(x=>x.d&&x.d.slice(0,7)==dstr(a).slice(0,7)).map(x=>x.d)).size;
+ const t=`${nm[0].toUpperCase()+nm.slice(1)} ${y}`;if(!K.length&&!R.length&&!BW.length)return{t,p:['In deze maand is nog niets gelogd.']};
+ const dn=Math.max(1,Math.round((Math.min(+b,now)-a)/DAY)),pw=+S.P.pw||4,perW=K.length/(dn/7);
+ let s=`In ${nm} trainde je ${K.length} keer kracht, gemiddeld ${k13(perW)} keer per week`;
+ if(PK.length)s+=K.length>PK.length?`, ${K.length-PK.length} keer vaker dan de maand ervoor`:K.length==PK.length?', net zo vaak als de maand ervoor':`, de maand ervoor waren het er ${PK.length}`;
+ s+=perW>=pw-.25?`. Daarmee zat je op je plan van ${pw} per week.`:`. Je plan is ${pw} per week.`;
+ if(R.length){const km=R.reduce((q,w)=>q+w.sets.reduce((z,x)=>z+(+x.km||0),0),0);s+=` Daarnaast liep je ${R.length} keer hard${km?`, samen ${k13(km)} km`:''}.`}P.push(s);
+ if(K.length){const prs=K.reduce((q,w)=>q+prCount(w),0),bm={},bp={},ses={};
+  K.forEach(w=>{const seen={};w.sets.forEach(x=>{if(!x.w&&!x.r)return;bm[x.ex]=Math.max(bm[x.ex]||0,e13(x));if(!seen[x.ex]){seen[x.ex]=1;ses[x.ex]=(ses[x.ex]||0)+1}})});
+  S.W.filter(w=>w.date<a).forEach(w=>w.sets.forEach(x=>{if(bm[x.ex]!=null)bp[x.ex]=Math.max(bp[x.ex]||0,e13(x))}));
+  const ch=Object.keys(bm).filter(n=>bp[n]>0&&!S.ret.includes(n)).map(n=>({n,p:(bm[n]/bp[n]-1)*100}));
+  const up=ch.filter(c=>c.p>.5).sort((x,z)=>z.p-x.p).slice(0,3),st=ch.filter(c=>c.p<=0&&ses[c.n]>=2).sort((x,z)=>ses[z.n]-ses[x.n]).slice(0,2);
+  let r=prs?`Je zette ${prs} ${prs==1?'record':'records'} neer.`:'';
+  if(up.length)r+=` De grootste stappen zaten in ${en13(up.map(c=>`${short(c.n)} (+${k13(c.p)}%)`))}.`;
+  if(st.length)r+=` Bij ${en13(st.map(c=>short(c.n)))} kwam je nog niet boven je eerdere beste uit. Daar ligt je volgende winst.`;
+  if(r)P.push(r.trim());
+  const dc=[0,0,0,0,0,0,0],hb=[0,0,0];K.forEach(w=>{dc[w.date.getDay()]++;const h=w.date.getHours();if(h||w.date.getMinutes())hb[h<12?0:h<18?1:2]++});
+  const top=dc.map((c,i)=>[c,i]).filter(x=>x[0]>=2).sort((x,z)=>z[0]-x[0]).slice(0,2).map(x=>DG13[x[1]]);
+  const all=S.W.filter(w=>w.title!=RUN9&&w.sets.length&&w.date<b),gaps=[];for(let i=1;i<all.length;i++)if(all[i].date>=a)gaps.push([Math.round((all[i].date-all[i-1].date)/DAY),all[i].date]);
+  const gp=gaps.sort((x,z)=>z[0]-x[0])[0],tod=Math.max(...hb)>=3?['in de ochtend','in de middag','in de avond'][hb.indexOf(Math.max(...hb))]:'';
+  let pt=top.length?`Je vaste trainingsdag${top.length>1?'en waren':' was'} ${en13(top)}${tod?', meestal '+tod:''}.`:tod?`Je trainde meestal ${tod}.`:'';
+  if(gp&&gp[0]>=5)pt+=` De langste pauze was ${gp[0]} dagen, tot ${gp[1].toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}.`;
+  if(ml)pt+=` Je logde je eten op ${ml} van de ${dn} dagen.`;if(pt)P.push(pt.trim())}
+ const g=S.P.goal||'bulk',gr=S.P.gr!=null?+S.P.gr:.2;let wsl=null;
+ if(BW.length>=2){const av=L=>L.reduce((q,x)=>q+x.w,0)/L.length,w0=av(BW.slice(0,3)),w1=av(BW.slice(-3)),wk=Math.max(1,(BW[BW.length-1].date-BW[0].date)/DAY/7);wsl=(w1-w0)/wk;
+  let w=`Je woog je ${BW.length} keer. Je gewicht ging van ${k13(w0)} naar ${k13(w1)} kg (${w1>=w0?'+':'−'}${k13(Math.abs(w1-w0))} kg), ongeveer ${wsl>=0?'+':'−'}${k13(Math.abs(wsl))} kg per week.`;
+  if(g=='bulk')w+=wsl>=gr*.5&&wsl<=gr*1.75?' Dat past bij aankomen.':wsl<gr*.5?` Voor aankomen mag het iets sneller, richting +${k13(gr)} kg per week.`:' Dat is vlot; iets rustiger aan houdt het meer spier dan vet.';
+  P.push(w)}else if(BW.length==1)P.push(`Je woog je één keer: ${k13(BW[0].w)} kg.`);else P.push('Deze maand heb je je niet gewogen.');
+ const nx=MN13[(m+1)%12];let f;
+ if(K.length&&perW<pw-.5)f=`Focus voor ${nx}: plan elke week ${pw} trainingen in je agenda.`;
+ else if(g=='bulk'&&wsl!=null&&wsl<gr*.5)f=`Focus voor ${nx}: elke dag een paar honderd kcal extra en elke ochtend wegen.`;
+ else if(BW.length<4)f=`Focus voor ${nx}: weeg je een paar keer per week, dan zie je je trend beter.`;
+ else f=`Focus voor ${nx}: zo doorgaan, het werkt.`;
+ P.push(f);return{t,p:P}}
+let mo13=null;
+function mrs13(){const[y,m]=mo13,r=mr13(y,m),n=new Date(),last=y>n.getFullYear()||(y==n.getFullYear()&&m>=n.getMonth()),f=S.W[0]&&S.W[0].date,first=f&&(y<f.getFullYear()||(y==f.getFullYear()&&m<=f.getMonth()));
+ const txt=`Maandverslag ${r.t}\n\n`+r.p.join('\n\n');mrs13.txt=txt;
+ sheet8(`<div class="mr13"><div class="mr13-nav"><button data-mrp13="-1" aria-label="Vorige maand" ${first?'disabled':''}>‹</button><h3>${esc(r.t)}</h3><button data-mrp13="1" aria-label="Volgende maand" ${last?'disabled':''}>›</button></div>
+ ${r.p.map(x=>`<p>${esc(x)}</p>`).join('')}<div class="mr13-bt"><a class="mr13-b pr" href="mailto:?subject=${encodeURIComponent('Maandverslag '+r.t)}&body=${encodeURIComponent(txt)}">Mail naar mij</a><a class="mr13-b" href="sms:?&body=${encodeURIComponent(txt)}">Sms</a><button class="mr13-b" data-mrc13="1">Kopieer</button></div></div>`,'sh13')}
+const dz13=VIEWS.dash;VIEWS.dash=()=>{const h=dz13(),n=new Date();if(n.getDate()>10)return h;const p=new Date(n.getFullYear(),n.getMonth()-1,1);
+ return h+`<section class="dz-c dz13" data-mr13="1" role="button" tabindex="0"><div class="dz-lab">Maandverslag</div><b>Zo ging ${MN13[p.getMonth()]}</b><span>Lees je verhaal ›</span></section>`};
+const pf13=VIEWS.prof;VIEWS.prof=()=>pf13()+`<div class="card" style="margin-top:16px"><h2>Maandverslag</h2><p class="sm mu">Een kort verhaal over je maand: trainingen, records, gewicht en patronen. Lees het hier of stuur het naar jezelf.</p><button data-mr13="1">Bekijk maandverslag</button></div>`;
+window.addEventListener('click',e=>{const t=e.target.closest('[data-mr13],[data-mrp13],[data-mrc13]');if(!t)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
+ if(d.mr13!=null){const n=new Date(),p=n.getDate()<=10?new Date(n.getFullYear(),n.getMonth()-1,1):n;mo13=[p.getFullYear(),p.getMonth()];mrs13()}
+ else if(d.mrp13!=null){if(t.disabled)return;const x=new Date(mo13[0],mo13[1]+ +d.mrp13,1);mo13=[x.getFullYear(),x.getMonth()];mrs13()}
+ else if(d.mrc13!=null){const ok=()=>toast('Gekopieerd');(navigator.clipboard?navigator.clipboard.writeText(mrs13.txt):Promise.reject()).then(ok,()=>toast('Kopiëren lukte niet'))}},true);
 const _ff=fromFiles;fromFiles=async function(files){const js=files.filter(f=>/\.json$/i.test(f.name)),ic=files.filter(f=>/\.ics$/i.test(f.name)),rest=files.filter(f=>!/\.(json|ics)$/i.test(f.name));
 for(const f of js){try{const d=JSON.parse(await f.text());apply({prof:d.prof,blk:d.blk,shk:d.shk,newW:d.newW,newB:d.newB,meals:d.meals,fav:d.fav,rate:d.rate,cal:d.cal});['prof','blk','shk','newW','newB','meals','fav','rate','cal'].forEach(sv);rebuild();toast('Back-up hersteld')}catch(e){toast('Back-up kon niet gelezen worden')}}
 for(const f of ic){const r=parseICS(await f.text());S.cal={ev:r.ev,rr:r.rr,at:new Date().toISOString()};sv('cal');S.tab='agenda';rebuild();toast(`${r.ev.length} afspraken geladen`)}
@@ -1922,7 +2000,7 @@ if(rest.length)return _ff(rest)};
 document.addEventListener('change',e=>{if(e.target.id=='icsf')fromFiles([...e.target.files])});
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='bn')S.bn=t.value;else if(t.dataset.bk!==undefined&&S.bp)S.bp[+t.dataset.bk].k=+t.value||0;else if(t.dataset.bq!==undefined&&S.bp)S.bp[+t.dataset.bq].p=+t.value||0});
 document.addEventListener('click',async e=>{const c=e.target.closest('[data-aitip],[data-sadd],[data-fadd2],[data-fdel],[data-fedit],[data-bparse],[data-bsave],[data-bdel],[data-twsave],[data-dl]');if(!c)return;e.preventDefault();const d=c.dataset;let re=1;const find=n=>[...S.fav,...freqList()].find(x=>x.n==n);
-if(d.aitip){c.textContent='Claude denkt na…';try{const r=await S.sample(coachCtx()+`@@FC144@@"${d.aitip}". Alleen de tip.`,{cache:false});S.tip[d.aitip]={t:r.text,d:dstr(new Date())}}catch(x){toast('Geen tip gekregen')}}
+if(d.aitip){c.textContent='Claude denkt na…';try{const r=await S.sample(coachCtx()+`@@FC145@@"${d.aitip}". Alleen de tip.`,{cache:false});S.tip[d.aitip]={t:r.text,d:dstr(new Date())}}catch(x){toast('Geen tip gekregen')}}
 else if(d.sadd||d.fadd2){const n=d.sadd||d.fadd2,f=find(n);if(f){addMeal(f.n,f.k,f.p);toast('+ '+short(f.n))}}
 else if(d.fdel!==undefined){S.fav.splice(+d.fdel,1);sv('fav')}
 else if(d.fedit!==undefined){const f=S.fav[+d.fedit];S.bn=f.n;S.bp=f.items?f.items.map(x=>({...x})):[{n:f.n,k:f.k,p:f.p}];S.bedit=f.n}
